@@ -1,0 +1,562 @@
+<meta charset="utf-8">
+<title>Ecom Awards 2027</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Manrope:wght@300..700&display=swap">
+<style>
+/* Direction Ambre : noir chaud, lueur ambre qui monte du coin bas gauche, titres en capitales serrées,
+   trophée doré dans son halo. Les mots géants (« awards », « billets ») passent derrière les cartes. Un seul look, sombre. */
+:root { color-scheme: dark;
+  --bg: #0b0806; --bgr: 11,8,6; --pan: 26,22,18; --fg: #f4f4ee; --fgr: 244,244,238; --mut: #a8a196; --dim: #6c665d; --acc: #ffaa5a; --ar: 255,170,90; --gl: 255,120,40;
+  --em: #7b746a; --em2: #57504a; --em3: #3a342d; --onacc: #1a0d03; --line: rgba(var(--fgr),.12); --card: rgba(var(--pan),.72);
+  --fd: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; --f: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f); font-size: 16px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+/* Fond fixe : la lueur ambre et le grain restent en place pendant que la page défile */
+.amb { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(46% 58% at 0% 100%, rgba(var(--gl),.5), transparent 70%), radial-gradient(38% 46% at 82% 40%, rgba(var(--ar),.13), transparent 70%), var(--bg); }
+.amb::before { content: ""; position: absolute; left: -20%; bottom: -30%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--gl),.3), transparent); animation: drift 16s ease-in-out infinite alternate; }
+.amb::after { content: ""; position: absolute; inset: 0; opacity: .1; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes drift { to { transform: translate(18%, -14%) scale(1.15); } }
+.w { max-width: 1320px; margin: 0 auto; padding-left: max(22px, 4vw, env(safe-area-inset-left, 0px)); padding-right: max(22px, 4vw, env(safe-area-inset-right, 0px)); }
+.eb { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+.d { font-family: var(--fd); font-weight: 600; text-transform: uppercase; letter-spacing: -.055em; line-height: .86; margin: 0; }
+h2.d { font-size: clamp(34px, 5.2vw, 76px); margin-top: 16px; text-wrap: balance; } h2.d em, .d em { font-style: normal; color: var(--em); }
+p { margin: 0; color: var(--mut); max-width: 58ch; }
+section { position: relative; } section > .w { padding-block: clamp(70px, 10vw, 150px); }
+.rule { border-top: 1px solid var(--line); }
+.note { font-size: 12px; color: var(--dim); }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.01em; padding: 13px 22px; border-radius: 99px; border: 1px solid transparent; cursor: pointer; background: var(--acc); color: var(--onacc); transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .25s, border-color .25s; white-space: nowrap; }
+.btn span { display: inline-block; transition: transform .5s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(var(--ar),.75); } .btn:hover span { transform: translate(3px,-3px); }
+.btn.w1 { background: var(--fg); } .btn.w1:hover { box-shadow: 0 14px 40px -14px rgba(var(--fgr),.5); }
+.btn.ghost { background: rgba(var(--bgr),.4); color: var(--fg); border-color: rgba(var(--fgr),.22); } .btn.ghost:hover { border-color: var(--fg); box-shadow: none; }
+.btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+/* Barre fixe qui n'apparaît qu'après le héros */
+.bar { position: fixed; left: 0; right: 0; top: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); background: rgba(var(--bgr),.74); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); transform: translateY(-105%); transition: transform .6s var(--ease); }
+.bar.on { transform: none; } .bar .w { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.bar nav { display: flex; gap: 26px; font-size: 13px; color: var(--mut); font-weight: 500; } .bar nav a:hover { color: var(--fg); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: -.02em; } .logo svg { width: 26px; fill: var(--fg); } .logo small { display: block; font-size: 8px; letter-spacing: .3em; color: var(--mut); font-weight: 700; }
+@media (max-width: 900px) { .bar nav { display: none; } }
+
+/* Héros */
+.hero { min-height: max(680px, 100svh); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; position: relative; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding-top: calc(34px + env(safe-area-inset-top, 0px)); position: relative; z-index: 3; }
+.cols { display: grid; grid-template-columns: auto auto; gap: 2px 56px; justify-content: start; font-size: 13.5px; color: var(--mut); } .cols a { transition: color .2s; } .cols a:hover { color: var(--fg); }
+.lg { text-align: center; font-size: 18px; letter-spacing: -.03em; line-height: 1; } .lg svg { width: 38px; fill: var(--fg); display: block; margin: 0 auto 4px; } .lg small { display: block; font-size: 8px; letter-spacing: .34em; font-weight: 700; color: var(--mut); margin-top: 4px; }
+.top .r { display: flex; justify-content: flex-end; gap: 10px; }
+.mid { position: relative; display: flex; align-items: center; z-index: 2; }
+.title { font-size: clamp(64px, 12.4vw, 190px); position: relative; z-index: 2; }
+.title span { display: block; overflow: hidden; padding: .1em .06em .04em 0; margin: -.1em 0 -.04em; } .title b { display: block; font-weight: 600; animation: rise 1.3s var(--ease) both; }
+.title span:nth-child(2) b { animation-delay: .09s; } .title span:nth-child(3) b { animation-delay: .18s; }
+@keyframes rise { from { transform: translateY(108%); } }
+.tro { position: absolute; right: 9%; top: 50%; height: min(96%, 760px); aspect-ratio: 490 / 1490; translate: 0 -52%; z-index: 1; will-change: transform; animation: fade 2.4s ease .1s both; }
+.trf { position: relative; width: 100%; height: 100%; animation: float 9s ease-in-out 3.2s infinite; }
+.tro img { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 40px 60px rgba(0,0,0,.6)); animation: lit 2s cubic-bezier(.3,0,.2,1) both; }
+.tro::before { content: ""; position: absolute; inset: -4% -75%; background: radial-gradient(closest-side, rgba(var(--ar),.36), rgba(var(--ar),.1) 55%, transparent 72%); z-index: -1; animation: pulse 6s ease-in-out infinite; }
+.tro::after { content: ""; position: absolute; left: 50%; bottom: -3%; width: 120%; height: 7%; translate: -50% 0; background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent); z-index: -1; }
+@keyframes fade { from { opacity: 0; } } @keyframes float { 50% { transform: translateY(-12px); } } @keyframes pulse { 50% { opacity: .65; transform: scale(1.1); } }
+.side { position: absolute; right: 0; top: 50%; text-align: right; font-size: 13px; line-height: 1.35; z-index: 3; } .side span { display: block; color: var(--mut); }
+.bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: clamp(26px, 4vw, 54px); position: relative; z-index: 3; }
+.bot p { font-size: clamp(16px, 1.5vw, 20px); max-width: 22ch; line-height: 1.35; margin-bottom: 20px; }
+.when { text-align: right; font-size: 14px; } .when span { color: var(--mut); display: block; }
+.cd { display: flex; gap: 20px; justify-content: flex-end; margin-top: 14px; font-variant-numeric: tabular-nums; } .cd b { font-family: var(--fd); font-size: 30px; font-weight: 500; letter-spacing: -.05em; display: block; line-height: 1; } .cd small { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); }
+.glow { position: absolute; width: 520px; height: 520px; left: 0; top: 0; margin: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--ar),.14), transparent); pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s; }
+.hero:hover .glow { opacity: 1; }
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr auto; } .cols { display: none; } .lg { text-align: left; font-size: 15px; display: flex; align-items: center; gap: 10px; } .lg svg { width: 28px; margin: 0; }
+  .mid { flex-direction: column; align-items: flex-start; padding-top: 34px; } .tro { position: relative; right: auto; top: auto; translate: none; height: 380px; align-self: center; margin: 6px 0 10px; } .side { display: none; }
+  .bot { flex-direction: column; align-items: flex-start; } .when { text-align: left; } .cd { justify-content: flex-start; } .bot p { max-width: 28ch; }
+}
+
+/* Bandeau */
+.mq { border-block: 1px solid var(--line); overflow: hidden; padding-block: 18px; }
+.mq div { display: flex; gap: 40px; width: max-content; animation: mq 40s linear infinite; font-family: var(--fd); font-weight: 600; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; line-height: 1; }
+.mq span:nth-child(4n+3) { color: transparent; -webkit-text-stroke: 1px rgba(var(--fgr),.55); } .mq i { font-style: normal; color: var(--acc); } @keyframes mq { to { transform: translateX(-50%); } }
+
+/* Manifeste : les mots s'allument au défilement */
+.man { font-size: clamp(30px, 5.6vw, 84px); line-height: .92; max-width: 17ch; } .man span { color: var(--em3); transition: color .5s; } .man span.on { color: var(--fg); } .man span.hl.on { color: var(--acc); }
+.duo { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 6vw, 90px); align-items: end; margin-top: clamp(50px, 7vw, 100px); } .duo > * { min-width: 0; }
+figure { margin: 0; } .photo { border-radius: 6px; overflow: hidden; position: relative; } .photo img { display: block; width: 100%; height: auto; transform: scale(1.12); will-change: transform; }
+.photo figcaption { position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: var(--mut); }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(50px, 7vw, 100px); border-top: 1px solid var(--line); }
+.nums div { padding: 26px 22px 0; border-left: 1px solid var(--line); min-width: 0; } .nums div:first-child { border-left: 0; padding-left: 0; }
+.nums b { display: block; font-family: var(--fd); font-weight: 600; font-size: clamp(54px, 9vw, 140px); letter-spacing: -.07em; line-height: .84; font-variant-numeric: tabular-nums; } .nums span { color: var(--mut); font-size: 14px; display: block; margin-top: 14px; max-width: 22ch; }
+@media (max-width: 820px) { .duo { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr; } .nums div { border-left: 0; padding-left: 0; } }
+
+/* Programme */
+.prog { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(28px, 6vw, 90px); } .prog > * { min-width: 0; }
+.stick { position: sticky; top: 110px; align-self: start; }
+.big06 { font-size: clamp(120px, 19vw, 290px); line-height: .78; margin: 14px 0 22px -.04em; } .big06 + p { color: var(--fg); font-size: 15px; line-height: 1.35; } .big06 + p span { color: var(--mut); display: block; }
+.tl { position: relative; } .tl::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--line); } .tl i { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--acc); box-shadow: 0 0 16px var(--acc); }
+.row { display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; align-items: baseline; padding: 19px 0 19px 28px; border-top: 1px solid var(--line); transition: background .4s, padding-left .5s var(--ease); } .row:last-child { border-bottom: 1px solid var(--line); }
+.tl .row:hover { background: linear-gradient(90deg, rgba(var(--ar),.09), transparent 70%); padding-left: 38px; }
+.row time { font-size: 17px; color: var(--acc); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .row b { font-weight: 600; font-size: 19px; letter-spacing: -.03em; display: block; } .row span { color: var(--mut); font-size: 14px; }
+.row em { font-style: normal; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--acc); border: 1px solid rgba(var(--ar),.5); border-radius: 99px; padding: 4px 10px; white-space: nowrap; } .row.hi b { color: var(--acc); }
+@media (max-width: 820px) { .prog { grid-template-columns: 1fr; } .stick { position: static; } .row { grid-template-columns: 66px 1fr; } .row em { grid-column: 2; justify-self: start; } }
+
+/* Mot géant derrière les cartes */
+.giant { font-family: var(--fd); font-weight: 700; font-size: clamp(110px, 26vw, 400px); letter-spacing: -.07em; line-height: .92; text-align: center; margin: -.08em 0 -.2em; background: linear-gradient(var(--fg) 30%, rgba(var(--fgr),.02) 88%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; will-change: transform; white-space: nowrap; }
+.over { position: relative; z-index: 1; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; position: relative; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color .3s, transform .6s var(--ease); min-width: 0; }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, -40%), rgba(var(--ar),.2), transparent 60%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.card:hover { border-color: rgba(var(--ar),.45); transform: translateY(-4px); } .card:hover::before { opacity: 1; }
+.cats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1040px; margin: 0 auto; }
+.cats h3 { font-size: clamp(28px, 3.6vw, 52px); margin: 60px 0 14px; } .cats .n { font-family: var(--fd); font-weight: 600; font-size: 15px; color: var(--acc); letter-spacing: -.02em; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(50px, 7vw, 90px); border-top: 1px solid var(--line); }
+.steps div { padding: 24px 22px 0 0; min-width: 0; } .steps .n { font-family: var(--fd); font-weight: 600; font-size: 44px; letter-spacing: -.06em; line-height: 1; color: var(--em2); } .steps b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.03em; margin: 12px 0 6px; } .steps p { font-size: 14px; }
+.chip { display: inline-block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--mut); margin-top: 12px; } .chip.live { color: var(--onacc); background: var(--acc); border-color: var(--acc); }
+@media (max-width: 820px) { .cats, .steps { grid-template-columns: 1fr; } }
+
+/* Formulaire */
+.formw { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 5vw, 70px); margin-top: clamp(60px, 8vw, 110px); align-items: start; } .formw > * { min-width: 0; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 12px; color: var(--mut); font-weight: 600; min-width: 0; } label.full { grid-column: 1 / -1; }
+input, select, textarea { font: inherit; font-size: 15px; color: var(--fg); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; min-width: 0; transition: border-color .2s, background .2s; }
+input:focus, select:focus, textarea:focus { border-color: var(--acc); background: rgba(var(--ar),.07); } textarea { resize: vertical; min-height: 96px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 450; font-size: 13px; } .chk input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--acc); }
+.done { text-align: center; padding: 46px 28px; background: radial-gradient(80% 90% at 0 100%, rgba(var(--gl),.55), transparent 70%), #100b08; } .done h3 { font-size: clamp(32px, 4.4vw, 56px); margin: 18px 0 12px; }
+@media (max-width: 820px) { .formw, form { grid-template-columns: 1fr; } }
+
+/* Intervenants */
+.sp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 50px; }
+.who { border-radius: 6px; overflow: hidden; position: relative; aspect-ratio: .76; background: #120d09; min-width: 0; border: 1px solid var(--line); }
+.who img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85); transition: transform 1.4s var(--ease), filter .6s; } .who:hover img { transform: scale(1.06); filter: none; }
+.who div { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 16px; background: linear-gradient(transparent, rgba(var(--bgr),.94)); } .who b { display: block; font-family: var(--fd); font-size: 30px; font-weight: 600; letter-spacing: -.05em; text-transform: uppercase; line-height: 1; } .who span { font-size: 13px; color: var(--mut); }
+.who.soon { display: grid; place-items: center; text-align: center; padding: 18px; } .who.soon div { position: static; background: none; padding: 0; } .who.soon b { color: var(--em2); font-size: 64px; } .who.soon span { display: block; margin-top: 10px; }
+@media (max-width: 820px) { .sp { grid-template-columns: 1fr 1fr; } }
+
+/* Billets */
+.tix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1160px; margin: 0 auto; align-items: stretch; }
+.tk { display: flex; flex-direction: column; gap: 18px; } .tk h3 { margin: 10px 0 0; font-family: var(--fd); font-weight: 500; font-size: 34px; letter-spacing: -.05em; line-height: 1; } .tk .pr { font-family: var(--fd); font-weight: 600; font-size: clamp(52px, 6vw, 84px); letter-spacing: -.07em; line-height: .86; }
+.tk ul { list-style: none; padding: 0; margin: 0; flex: 1; } .tk li { padding: 11px 0 11px 22px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--mut); position: relative; } .tk li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+.tk.vip { background: linear-gradient(150deg, rgba(var(--ar),.2), rgba(var(--pan),.72) 60%); border-color: rgba(var(--ar),.4); }
+@media (max-width: 900px) { .tix { grid-template-columns: 1fr; } }
+
+/* Partenaires */
+.ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.logos { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-top: 40px; overflow: hidden; }
+.logos div { display: grid; place-items: center; padding: clamp(22px, 3vw, 44px) 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; transition: background .4s; min-width: 0; } .logos div:hover { background: rgba(var(--ar),.07); }
+.lgt { font-family: var(--fd); font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.05em; opacity: .75; transition: opacity .3s; line-height: 1; } .logos div:hover .lgt { opacity: 1; }
+.logos img { width: min(170px, 100%); height: auto; opacity: .75; transition: opacity .3s, transform .6s var(--ease); } .logos div:hover img { opacity: 1; transform: scale(1.05); }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; margin-top: 50px; } .why div { border-top: 1px solid var(--line); padding-top: 18px; min-width: 0; } .why b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 6px; } .why p { font-size: 14px; }
+@media (max-width: 820px) { .logos { grid-template-columns: 1fr 1fr; } .why { grid-template-columns: 1fr; gap: 24px; } }
+
+/* FAQ */
+details { border-top: 1px solid var(--line); } details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; padding: 24px 0; font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -.035em; display: flex; justify-content: space-between; gap: 20px; align-items: center; transition: color .2s; } summary:hover { color: var(--acc); } summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-weight: 300; font-size: 28px; line-height: 1; color: var(--acc); transition: transform .5s var(--ease); } details[open] summary::after { transform: rotate(45deg); }
+details p { padding: 0 0 26px; }
+
+/* Fin */
+.end { text-align: center; overflow: hidden; } .end .w { padding-block: clamp(70px, 10vw, 140px) 0; } .end h2 { font-size: clamp(38px, 6.4vw, 104px); max-width: 15ch; margin: 16px auto 30px; }
+.end .giant { margin: clamp(40px, 6vw, 80px) 0 -.16em; font-size: clamp(90px, 21vw, 330px); background: linear-gradient(rgba(var(--fgr),.02) 5%, rgba(var(--ar),.55)); -webkit-background-clip: text; background-clip: text; }
+footer { border-top: 1px solid var(--line); background: var(--bg); position: relative; } footer .w { padding-block: 26px calc(34px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--dim); font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 160%); background: var(--fg); color: var(--onacc); padding: 12px 20px; border-radius: 99px; font-size: 14px; font-weight: 700; z-index: 40; transition: transform .6s var(--ease); max-width: calc(100vw - 32px); text-align: center; } .toast.on { transform: translate(-50%, 0); }
+
+/* Apparitions : visible au repos, l'animation ne joue qu'à l'entrée */
+.rv.in { animation: rv 1.5s var(--ease) both; animation-delay: var(--dl, 0s); } @keyframes rv { from { opacity: 0; transform: translateY(30px); filter: blur(12px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .man span { color: var(--fg); } .photo img { transform: none; } }
+
+/* Entrée du héros, lente : les lettres sortent du flou une à une, le trophée sort du noir, puis un reflet le traverse */
+.title span { overflow: visible; } .title b { animation: none; } .title .ch { display: inline-block; animation: chin 1.7s var(--ease) both; animation-delay: var(--cd, 0s); }
+@keyframes chin { from { opacity: 0; transform: translateY(.3em); filter: blur(16px); } }
+@keyframes lit { from { filter: brightness(.03) saturate(.1) drop-shadow(0 40px 60px rgba(0,0,0,.6)); } }
+.shine { position: absolute; inset: 0; -webkit-mask: url(img/trophee-socle-m.png) center / contain no-repeat; mask: url(img/trophee-socle-m.png) center / contain no-repeat; background: linear-gradient(112deg, transparent 43%, rgba(255,255,255,.85) 50%, transparent 57%) 130% 0 / 320% 100% no-repeat; mix-blend-mode: screen; pointer-events: none; } .pin:not(.on) .shine { animation: shine 9s ease-in-out 2.2s infinite; }
+@keyframes shine { 0% { background-position: 130% 0; } 22%, 100% { background-position: -30% 0; } }
+.top, .bot { animation: soft 1.4s var(--ease) .7s both; } @keyframes soft { from { opacity: 0; transform: translateY(12px); } }
+body:not(.go) .title .ch, body:not(.go) .top, body:not(.go) .bot, body:not(.go) .side { animation: none; opacity: 0; } body:not(.go) .tro { animation: none; opacity: 0; } body:not(.go) .tro img { animation: none; filter: brightness(.03); } body:not(.go) .shine { animation: none; }
+/* Héros épinglé : le défilement pilote la séquence (titre qui s'écarte, trophée au centre, phrases, date) */
+.pin.on { height: 380svh; } .pin.on .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.title span, .tro, .ph3 { will-change: transform, opacity; }
+.ph3, .hint { display: none; }
+.pin.on .ph3 { display: block; position: absolute; top: 50%; translate: 0 -50%; opacity: 0; pointer-events: none; font-size: clamp(34px, 5.2vw, 84px); z-index: 0; white-space: nowrap; }
+.pin.on .ph3.l { left: 0; } .pin.on .ph3.r { right: 0; color: var(--acc); }
+.pin.on .ph3.f { left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; font-size: 16px; white-space: normal; }
+.ph3.f .d { font-size: clamp(60px, 10vw, 160px); } .ph3.f > div:last-child { text-align: right; } .ph3.f p { color: var(--fg); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.35; margin: 0 0 20px auto; } .ph3.f p span { display: block; color: var(--mut); }
+.pin.on .hint { display: block; position: absolute; left: 50%; bottom: clamp(26px, 4vw, 54px); translate: -50% 0; font-size: 10px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--mut); text-align: center; z-index: 3; padding-left: .3em; }
+.hint i { display: block; width: 1px; height: 38px; margin: 10px auto 0; background: linear-gradient(var(--acc), transparent); transform-origin: 50% 0; animation: hint 2s ease-in-out infinite; } @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Photos : un seul étalonnage, chaud et sombre, pour que les vraies photos tiennent dans la page */
+.gr { filter: saturate(.7) contrast(1.07) brightness(.8) sepia(.18); }
+/* Bande photo plein écran, avec un léger travelling au défilement */
+.band { position: relative; height: min(96svh, 60vw); min-height: 440px; overflow: hidden; }
+.band > img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; object-position: 50% 30%; will-change: transform; }
+.band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), rgba(var(--bgr),0) 24%, rgba(var(--bgr),.15) 52%, var(--bg)), radial-gradient(60% 80% at 0 100%, rgba(var(--gl),.4), transparent 70%); }
+.band .w { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: clamp(34px, 6vw, 90px); }
+.end h2 em { color: var(--acc); }
+.gr2 { filter: saturate(.92) brightness(.9); } .band > img.gr2, .l-photo img.gr2 { object-position: 50% 58%; }
+.band .d { font-size: clamp(34px, 6.6vw, 112px); max-width: 15ch; margin-top: 16px; } .band .d em { color: var(--acc); }
+/* Pellicule : deux rangées de photos qui glissent en sens inverse */
+.reel { overflow: hidden; display: grid; gap: 12px; margin-top: clamp(40px, 6vw, 80px); } .rw { display: flex; gap: 12px; width: max-content; will-change: transform; }
+.rw figure { width: clamp(230px, 27vw, 420px); aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; flex: none; } .rw img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .6s, transform 1.4s var(--ease); } .rw figure:hover img { filter: none; transform: scale(1.05); }
+.cap { font-size: 12px; color: var(--dim); margin-top: 16px; }
+/* Avis */
+.revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 50px; } .rev { display: flex; flex-direction: column; gap: 18px; }
+.rev .st { color: var(--acc); letter-spacing: .2em; font-size: 15px; } .rev blockquote { margin: 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; letter-spacing: -.02em; flex: 1; } .rev footer { border: 0; background: none; font-size: 13px; color: var(--mut); } .rev footer b { color: var(--fg); font-weight: 600; display: block; }
+@media (max-width: 820px) { .revs { grid-template-columns: 1fr; } }
+/* Urgence et rappel du bouton */
+.ebb { font-size: 12.5px; color: var(--mut); white-space: nowrap; } .ebb b { color: var(--acc); font-weight: 700; } .bar .rr { display: flex; align-items: center; gap: 16px; } @media (max-width: 1100px) { .ebb { display: none; } }
+.tk .ebl { color: var(--fg); }
+.mcta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 34; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: rgba(var(--bgr),.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); font-size: 13px; line-height: 1.25; }
+.mcta b { display: block; font-size: 15px; } .mcta span { color: var(--mut); } @media (max-width: 860px) { .mcta.on { display: flex; } }
+/* Fin : la salle en fond */
+.end { position: relative; } .endbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .34; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent); } .end .w { position: relative; }
+/* Calques des séquences de scroll du héros (Zoom, Fenêtre, Pellicule) */
+.pin.on .hero { overflow: visible; }
+.lay { position: fixed; inset: 0; z-index: -1; pointer-events: none; visibility: hidden; } .lay > div { position: absolute; inset: 0; opacity: 0; }
+.l-photo { overflow: hidden; } .l-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; will-change: transform; } .l-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--bgr),.35), rgba(var(--bgr),0) 30%, rgba(var(--bgr),.2) 55%, rgba(var(--bgr),.92)), radial-gradient(60% 80% at 0 100%, rgba(var(--gl),.35), transparent 70%); }
+.l-reel { display: flex; flex-direction: column; justify-content: center; gap: 14px; overflow: hidden; } .l-reel .rw figure { width: auto; height: 36vh; } .l-reel::after { content: ""; position: absolute; inset: 0; background: radial-gradient(34% 70% at 50% 50%, rgba(var(--bgr),.9), rgba(var(--bgr),.5)); }
+.l-cap { display: flex; align-items: flex-end; } .l-cap .w { width: 100%; padding-bottom: 9vh; } .l-cap .d { font-size: clamp(40px, 7vw, 118px); margin: 16px 0 28px; } .l-cap .d em { color: var(--acc); }
+.l-mask { position: fixed; inset: 0; z-index: 6; background: var(--bg); mix-blend-mode: multiply; visibility: hidden; pointer-events: none; overflow: hidden; } .l-mask .d { position: absolute; color: #fff; font-size: clamp(64px, 12.4vw, 190px); white-space: nowrap; will-change: transform; }
+.pick { position: fixed; left: max(14px, env(safe-area-inset-left, 0px)); bottom: 14px; z-index: 35; align-items: center; gap: 4px; padding: 5px 6px 5px 14px; border-radius: 99px; background: rgba(var(--pan),.86); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
+.pick { display: flex; } .pick .pks { display: none; } .pick.on .pks { display: inline-block; } .pick span.pks { margin-left: 10px; } @media (max-width: 860px) { .pick { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } } .pick button { font: inherit; letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 600; color: var(--fg); background: none; border: 0; border-radius: 99px; padding: 7px 11px; cursor: pointer; } .pick button:hover { background: rgba(255,255,255,.08); } .pick button[aria-pressed="true"] { background: var(--acc); color: var(--onacc); }
+
+/* Bandeau des partenaires sous le héros */
+.lq { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); border-block: 1px solid var(--line); padding: 22px 0 22px max(22px, 4vw); overflow: hidden; }
+.lqt { flex: none; font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--mut); } .lqw { overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lqw > div { display: flex; align-items: center; gap: clamp(40px, 5vw, 76px); width: max-content; padding-right: clamp(40px, 5vw, 76px); animation: mq 60s linear infinite; } .lqw img { height: clamp(26px, 2.6vw, 36px); width: auto; opacity: .72; flex: none; } .lqw .lgt { font-size: clamp(22px, 2.2vw, 30px); opacity: .72; }
+.lq:hover .lqw > div { animation-play-state: paused; }
+/* Parcours des Awards */
+.proc { margin-top: clamp(70px, 9vw, 130px); } .prl { height: 1px; background: var(--line); margin: 44px 0 22px; position: relative; } .prl i { position: absolute; inset: 0; background: var(--acc); box-shadow: 0 0 16px var(--acc); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .3s linear; }
+.prg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; } .ps { display: flex; flex-direction: column; gap: 14px; padding: 24px; }
+.pn { display: flex; justify-content: space-between; align-items: center; font-family: var(--fd); font-weight: 600; font-size: 15px; color: var(--acc); } .pn .chip { margin: 0; }
+.pd { font-size: clamp(30px, 3.3vw, 52px); line-height: .9; margin: 26px 0 6px; } .ps b { font-size: 19px; font-weight: 600; letter-spacing: -.03em; } .ps p { font-size: 14px; flex: 1; } .ps .btn { align-self: flex-start; margin-top: 4px; }
+.ps.on { background: linear-gradient(160deg, rgba(var(--ar),.28), rgba(var(--pan),.72) 70%); border-color: rgba(var(--ar),.55); }
+@media (max-width: 980px) { .prg { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .prg { grid-template-columns: 1fr; } }
+/* Nico recadré pour avoir la même taille de visage que Matteo */
+.who img.nz { transform: scale(1.14); transform-origin: 50% 66%; } .who:hover img.nz { transform: scale(1.2); }
+/* Décompte early bird */
+.ebc { justify-content: flex-start; margin: -4px 0 2px; gap: 16px; } .ebc b { font-size: 26px; color: var(--acc); }
+
+.who b { font-size: clamp(20px, 2vw, 28px); }
+.ebs { font-size: 13px; color: var(--fg); margin-top: 6px; } .ebs::first-letter { text-transform: uppercase; }
+
+/* Avis : deux rangées de cartes strictement identiques, qui défilent sur le côté. Le texte trop long est coupé et s'ouvre dans une fenêtre */
+.wh { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; } .wh p { color: var(--fg); }
+.wnav { display: flex; gap: 8px; } .wnav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(var(--fgr),.22); background: none; color: var(--fg); font-size: 18px; cursor: pointer; transition: border-color .2s, background .2s; } .wnav button:hover { border-color: var(--acc); background: rgba(var(--ar),.1); }
+.wall { display: grid; grid-template-rows: repeat(2, 264px); grid-auto-flow: column; grid-auto-columns: min(400px, 84vw); gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 4px max(22px, 4vw) 18px; scroll-snap-type: x proximity; scroll-padding-inline: max(22px, 4vw); scrollbar-width: thin; scrollbar-color: rgba(var(--fgr),.25) transparent; overscroll-behavior-x: contain; }
+.wall:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.rv2 { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 20px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); scroll-snap-align: start; transition: border-color .3s; } .rv2:hover { border-color: rgba(var(--ar),.4); }
+.rv2 header { display: flex; align-items: center; gap: 12px; } .rv2 header i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(var(--ar),.16); color: var(--acc); display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; }
+.rv2 header div { flex: 1; min-width: 0; } .rv2 header b { display: block; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rv2 .st { color: var(--acc); font-size: 13px; letter-spacing: .14em; }
+.rv2 header em { flex: none; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); border: 1px solid var(--line); border-radius: 99px; padding: 4px 9px; }
+.rv2 h3 { margin: 2px 0 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv2 .tx { flex: 1; min-height: 0; overflow: hidden; margin: 0; max-width: none; color: var(--fg); opacity: .86; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; } .rv2 h3 + .tx { -webkit-line-clamp: 4; line-clamp: 4; }
+.rv2 footer { border: 0; background: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; color: var(--mut); min-height: 22px; } .rv2 .more { font: inherit; font-weight: 700; color: var(--acc); background: none; border: 0; padding: 0; cursor: pointer; } .rv2 .more:hover { text-decoration: underline; }
+#rvd { width: min(640px, calc(100vw - 32px)); max-height: 82vh; overflow: auto; border: 1px solid rgba(var(--ar),.4); border-radius: 16px; background: var(--bg); color: var(--fg); padding: 28px; } #rvd::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+#rvd .x { position: sticky; top: 0; float: right; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 20px; cursor: pointer; } #rvd .rv2 { border: 0; background: none; padding: 0; } #rvd .tx { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; opacity: 1; font-size: 17px; } #rvd h3 { white-space: normal; font-size: 19px; } #rvd .more { display: none; }
+
+
+/* Thème Skool : les couleurs de skool.ecom-master.com. Noir neutre, blanc cassé froid, or réservé aux mots forts, boutons sombres à texte doré */
+body.t-skool { --bg: #08080a; --bgr: 8,8,10; --pan: 22,22,25; --fg: #e3e4e9; --fgr: 227,228,233; --mut: rgba(227,228,233,.62); --dim: rgba(227,228,233,.4); --acc: #e8b84b; --ar: 232,184,75; --gl: 160,128,52;
+  --em: #e8b84b; --em2: #55565c; --em3: #2a2b30; --onacc: #14110a; --line: rgba(227,228,233,.1); --card: rgba(22,22,25,.78); }
+body.t-skool .amb { background: radial-gradient(70% 55% at 62% 0%, rgba(176,142,58,.3), transparent 72%), radial-gradient(40% 50% at 0% 100%, rgba(160,128,52,.16), transparent 70%), var(--bg); }
+body.t-skool .amb::before { background: radial-gradient(closest-side, rgba(176,142,58,.16), transparent); }
+body.t-skool .btn { background: linear-gradient(135deg, #1c1c1f, #111113); color: #dfbe65; border-color: rgba(201,168,76,.45); border-radius: 8px; } body.t-skool .btn:hover { box-shadow: 0 14px 40px -16px rgba(232,184,75,.5); border-color: #e8b84b; }
+body.t-skool .btn.w1, body.t-skool .btn.ghost { color: #e3e4e9; border-color: rgba(227,228,233,.22); } body.t-skool .btn.ghost { background: rgba(255,255,255,.03); }
+body.t-skool .gr { filter: saturate(.72) contrast(1.05) brightness(.82); } body.t-skool .card, body.t-skool .rv2, body.t-skool .pick { border-radius: 10px; }
+body.t-skool .ps.on, body.t-skool .tk.vip { background: linear-gradient(160deg, rgba(232,184,75,.14), rgba(22,22,25,.78) 70%); border-color: rgba(201,168,76,.4); }
+
+/* Version du 19/12, retours de Matteo : un seul bouton, la rareté visible tout de suite, plus de séquence de scroll dans le héros */
+.bar { transform: none; } .bar .w { padding-block: 9px; } .bar .mid2 { display: flex; align-items: center; gap: 16px; font-size: 13.5px; color: var(--fg); min-width: 0; } .bar .mid2 b { color: var(--acc); } .bar .mid2 s { color: var(--mut); }
+.bar .cd { margin: 0; gap: 12px; } .bar .cd b { font-size: 19px; color: var(--acc); } .bar .cd small { font-size: 8px; }
+@media (max-width: 860px) { .bar .btn { display: none; } .bar .logo span { display: none; } .bar .mid2 { font-size: 12.5px; gap: 10px; } }
+@media (max-width: 480px) { .bar .cd div:last-child { display: none; } }
+.hero { min-height: 0; display: block; overflow: visible; padding-top: calc(96px + env(safe-area-inset-top, 0px)); padding-bottom: clamp(40px, 6vw, 80px); }
+.hg { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(20px, 4vw, 70px); align-items: center; position: relative; z-index: 2; } .hg > * { min-width: 0; }
+.h1 { font-size: clamp(38px, 5.6vw, 88px); line-height: .9; margin: 18px 0 0; text-wrap: balance; } .h1 em { color: var(--acc); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin: 28px 0 18px; } .price s { font-family: var(--fd); font-size: clamp(24px, 2.6vw, 36px); color: var(--mut); letter-spacing: -.04em; } .price b { font-family: var(--fd); font-weight: 600; font-size: clamp(54px, 6vw, 92px); letter-spacing: -.07em; line-height: .86; } .price span { font-size: 14px; color: var(--fg); } .price span i { font-style: normal; color: var(--mut); display: block; }
+.btn.xl { font-size: 17px; padding: 18px 30px; }
+.heart { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--fg); margin-top: 14px; } .heart::before { content: "♥"; color: var(--acc); font-size: 15px; }
+.proof { display: flex; align-items: center; gap: 14px; margin-top: 30px; font-size: 14.5px; color: var(--fg); max-width: 46ch; line-height: 1.35; } .proof b { font-weight: 700; }
+.avs { display: flex; flex: none; } .avs > * { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--bg); margin-left: -12px; object-fit: cover; object-position: 50% 20%; background: #2a2018; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--acc); font-style: normal; } .avs > :first-child { margin-left: 0; }
+.hero .tro { position: relative; right: auto; top: auto; translate: none; height: min(64svh, 620px); margin: 0 auto; }
+@media (max-width: 860px) { .hg { grid-template-columns: 1fr; } .hero .tro { height: 300px; order: -1; margin: 0 auto 6px; } .hero { padding-top: calc(76px + env(safe-area-inset-top, 0px)); } .btn.xl { width: 100%; justify-content: center; font-size: 16px; padding: 17px 18px; white-space: normal; text-align: center; } }
+body:not(.go) .hg { opacity: 0; } .hg { animation: soft 1.2s var(--ease) .1s both; }
+section > .w { padding-block: clamp(56px, 7.5vw, 112px); }
+.vid { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-top: clamp(30px, 4vw, 54px); background: #120d09; } .vid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; opacity: .55; }
+.vid div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; font-size: 13px; color: var(--fg); } .vid i { width: 84px; height: 84px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; font-style: normal; font-size: 30px; color: var(--onacc); padding-left: 6px; box-shadow: 0 0 60px rgba(var(--ar),.6); }
+.sub { color: var(--fg); font-size: clamp(18px, 1.7vw, 23px); line-height: 1.35; letter-spacing: -.02em; margin-top: 22px; max-width: 46ch; }
+.sp { grid-template-columns: repeat(6, 1fr); } @media (max-width: 1100px) { .sp { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 820px) { .sp { grid-template-columns: 1fr 1fr; } }
+.who.soon b { font-size: clamp(22px, 2.1vw, 32px); color: var(--fg); overflow-wrap: anywhere; } .who.soon span { color: var(--mut); } .who .tg { display: block; font-size: 11.5px; color: var(--acc); margin-top: 6px; line-height: 1.3; }
+.who.soon { background: radial-gradient(90% 70% at 50% 100%, rgba(var(--ar),.2), transparent 70%), #120d09; align-content: end; padding-bottom: 22px; }
+.get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(34px, 5vw, 60px); } .get .card { padding: 24px; } .get b { display: flex; gap: 10px; font-size: 18.5px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--fg); margin-bottom: 10px; } .get b::before { content: "✓"; color: var(--acc); flex: none; } .get p { font-size: 14.5px; }
+@media (max-width: 900px) { .get { grid-template-columns: 1fr; } }
+.cta { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: clamp(34px, 5vw, 60px); }
+.gains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(30px, 4vw, 50px); } .gain { text-align: center; padding: 34px 20px; background: linear-gradient(160deg, rgba(var(--ar),.22), rgba(var(--pan),.72) 70%); border-color: rgba(var(--ar),.4); }
+.gain .x { font-family: var(--fd); font-weight: 600; font-size: clamp(60px, 8vw, 120px); letter-spacing: -.07em; line-height: .84; color: var(--acc); } .gain b { display: block; font-family: var(--fd); font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.05em; text-transform: uppercase; margin-top: 12px; } .gain span { font-size: 13.5px; color: var(--mut); }
+@media (max-width: 820px) { .gains { grid-template-columns: 1fr; } }
+.imp { background: radial-gradient(70% 90% at 50% 100%, rgba(var(--gl),.34), transparent 70%); } .imp .w { text-align: center; } .imp h2 { max-width: 18ch; margin-inline: auto; } .imp p { margin: 16px auto 0; font-size: 17px; } .imp .big { font-family: var(--fd); font-weight: 600; font-size: clamp(90px, 15vw, 230px); letter-spacing: -.07em; line-height: .84; color: var(--acc); margin-top: 30px; } .imp .big + p { color: var(--fg); margin-top: 6px; }
+.fit { list-style: none; padding: 0; margin: clamp(30px, 4vw, 50px) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .fit li { padding: 17px 0 17px 34px; border-top: 1px solid var(--line); position: relative; font-size: 17px; color: var(--fg); line-height: 1.35; } .fit li::before { content: "✓"; position: absolute; left: 2px; top: 16px; color: var(--acc); font-weight: 700; }
+@media (max-width: 820px) { .fit { grid-template-columns: 1fr; } }
+.tix { grid-template-columns: 1.15fr .85fr; max-width: 980px; } .tk .pr s { font-size: .42em; color: var(--mut); font-weight: 500; margin-right: 12px; letter-spacing: -.04em; } .tk.main { background: linear-gradient(150deg, rgba(var(--ar),.26), rgba(var(--pan),.72) 62%); border-color: rgba(var(--ar),.55); }
+.end .tagl { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--fg); margin-top: clamp(40px, 6vw, 70px); } .end .giant { margin-top: 10px; }
+.pick { display: none; }
+/* Titres : plus petits et plus aérés, pour qu'une phrase entière se lise d'un coup d'œil */
+.d { letter-spacing: -.04em; line-height: .98; }
+h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
+.h1 { font-size: clamp(32px, 4vw, 58px); line-height: 1; max-width: 17ch; }
+.end h2 { font-size: clamp(29px, 4vw, 58px); max-width: 18ch; }
+.band .d { font-size: clamp(28px, 4.2vw, 62px); max-width: 18ch; }
+.cats h3 { font-size: clamp(23px, 2.4vw, 34px); margin-top: 40px; }
+.imp h2 { max-width: 20ch; }
+.price b { font-size: clamp(46px, 4.8vw, 72px); }
+.gain .x { font-size: clamp(48px, 6vw, 88px); } .gain b { font-size: clamp(20px, 2vw, 28px); }
+.imp .big { font-size: clamp(72px, 11vw, 160px); }
+@media (max-width: 860px) { .tix { grid-template-columns: 1fr; } .hero .tro { order: 2; height: 250px; margin: 26px auto 0; } .h1 { font-size: clamp(28px, 7.6vw, 40px); max-width: none; } h2.d { font-size: clamp(25px, 6.6vw, 34px); } .price { margin: 20px 0 14px; } .proof { margin-top: 22px; } .get .card { padding: 20px; } }
+</style>
+
+<div class="amb" aria-hidden="true"></div>
+<div class="bar on" id="bar"><div class="w">
+  <a class="logo" href="#top"><svg viewBox="44 44 77 69" aria-hidden="true"><path d="M45.92,55.83h15.31l16.9,23.54c8.38-11.07,16.75-22.14,25.13-33.22h15.74c-13.62,17.62-27.25,35.24-40.87,52.86-10.74-14.39-21.47-28.79-32.21-43.18Z"/><path d="M45.81,68.98c4.64,6.02,9.28,12.04,13.92,18.06v24.39h-13.92v-42.45Z"/><path d="M96.36,88.18c4.64-6.11,9.28-12.23,13.92-18.34v41.59h-13.92v-23.25Z"/></svg><span>Ecom Awards<small>BY MASTER</small></span></a>
+  <div class="mid2"><span>Early bird <b>97 €</b> jusqu'au 31 décembre, ensuite 147 €</span><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>h</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div></div>
+  <a class="btn" href="#billets">Réserve ma place <span>↗</span></a>
+</div></div>
+
+<header class="hero w" id="top"><div class="hg">
+  <div>
+    <div class="eb">Ecom Awards 2027 · Samedi 6 février · Paris</div>
+    <h1 class="d h1">Si tu ne devais faire qu'un seul événement e-commerce en 2027, <em>ce serait celui-ci.</em></h1>
+    <div class="price"><s>147 €</s><b>97 €</b><span>Early bird<i>Valable jusqu'au 31 décembre</i></span></div>
+    <a class="btn xl" href="#billets">Réserve maintenant. Économise 50 € <span>↗</span></a>
+    <div class="heart">50 % des bénéfices reversés à une association</div>
+    <div class="proof"><div class="avs"><img src="img/matteo.jpg" alt=""><img src="img/nico.jpg" alt=""><i>AS</i></div><span><b>Alex Shane, Matteo</b> et l'élite de l'e-commerce FR seront présents</span></div>
+  </div>
+  <div class="tro" id="tro"><div class="trf"><img src="img/trophee-socle-m.png" alt="Le trophée des Ecom Awards"><i class="shine"></i></div></div>
+</div></header>
+
+<section id="video" class="rule"><div class="w">
+  <div class="rv"><div class="eb">Fais de 2027 ton année</div><h2 class="d">Un événement comme on aurait aimé <em>en avoir à nos débuts.</em></h2><p class="sub">Pourquoi nous avons créé les Ecom Awards et pourquoi nous voulons que tu en fasses partie.</p></div>
+  <div class="vid rv"><img src="img/duo.jpg" alt="Nico et Matteo, fondateurs de MASTER" loading="lazy"><div><i>▶</i><span>Vidéo de présentation, bientôt ici</span></div></div>
+</div></section>
+
+<section id="intervenants" class="rule"><div class="w">
+  <div class="rv"><div class="eb">Sur scène</div><h2 class="d">Ils seront là. <em>Et toi ?</em></h2></div>
+  <div class="sp">
+    <div class="who rv"><img src="img/matteo.jpg" alt="Matteo Pellegrini" loading="lazy"><div><b>Matteo</b><span>Fondateur de MASTER</span></div></div>
+    <div class="who rv" style="--dl:.05s"><img class="nz" src="img/nico.jpg" alt="Nico NJ" loading="lazy"><div><b>Nico</b><span>Fondateur de MASTER</span></div></div>
+    <div class="who soon rv" style="--dl:.1s"><div><b>Alex Shane</b><span class="tg">Marque et sujet à venir</span></div></div>
+    <div class="who soon rv" style="--dl:.15s"><div><b>Kelly</b><span class="tg">Marque et sujet à venir</span></div></div>
+    <div class="who soon rv" style="--dl:.2s"><div><b>Martin</b><span class="tg">Marque et sujet à venir</span></div></div>
+    <div class="who soon rv" style="--dl:.25s"><div><b>Thomas</b><span class="tg">Marque et sujet à venir</span></div></div>
+  </div>
+</div></section>
+
+<section id="pourquoi" class="rule"><div class="w" style="padding-bottom:0">
+  <div class="rv"><div class="eb">Pourquoi cet événement</div><h2 class="d">Toute l'élite de l'e-commerce francophone. <em>Au même endroit. Le même jour.</em></h2>
+  <p class="sub">Habituellement, nos masterminds à 7k€ réunissent un cercle restreint d'entrepreneurs.</p>
+  <p style="margin-top:14px;font-size:17px">Le 6 février, nous ouvrons les portes au plus grand nombre : des intervenants d'exception, un maximum de valeur et des rencontres uniques, le tout pour une belle cause.</p></div>
+</div>
+<div class="reel" id="reel"><div class="rw"><figure><img class="gr" src="img/ph/d-salle1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-174.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-speaker1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-91.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-20.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-209.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-227.jpg" alt="" loading="lazy"></figure></div><div class="rw"><figure><img class="gr" src="img/ph/n-311.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-salle2.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/w-mindset.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-418.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-20-1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-rire.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-228.jpg" alt="" loading="lazy"></figure></div></div>
+<div class="w" style="padding-top:0"><p class="cap">Mastermind MASTER, Dubaï, octobre 2026.</p></div></section>
+
+<section id="recois" class="rule"><div class="w">
+  <div class="rv"><div class="eb">Ce que tu reçois</div><h2 class="d">Bien plus qu'un <em>simple</em> billet de conférence.</h2><p class="sub">Tout ce qui t'attend le 6 février à Paris.</p></div>
+  <div class="get">
+    <div class="card rv"><b>5 masterclass exclusives + accès aux ressources des experts</b><p>Découvre leurs stratégies, leurs process et repars avec des ressources concrètes à appliquer dans ton business.</p></div>
+    <div class="card rv" style="--dl:.05s"><b>Des sessions de questions-réponses</b><p>Pose directement tes questions aux experts et bénéficie de leur expérience.</p></div>
+    <div class="card rv" style="--dl:.1s"><b>The Ecom Playbook 2027</b><p>Un concentré de stratégies, de conseils, de ressources et d'avantages exclusifs pour développer ton business.</p></div>
+    <div class="card rv"><b>Networking avec l'élite de l'e-commerce francophone</b><p>Rencontre tes futurs partenaires, associés, amis et les entrepreneurs qui partagent tes ambitions.</p></div>
+    <div class="card rv" style="--dl:.05s"><b>Les Oscars de l'e-commerce</b><p>Assiste à la cérémonie des Ecom Awards et participe à la célébration des plus belles réussites entrepreneuriales.</p></div>
+    <div class="card rv" style="--dl:.1s"><b>Un cadeau mystère</b><p>Une surprise exclusive que tu découvriras le jour de l'événement.</p></div>
+    <div class="card rv"><b>Un impact qui va au-delà du business</b><p>Grâce à ta participation, tu contribues à offrir un accès durable à l'eau potable à des personnes qui en ont besoin.</p></div>
+    <div class="card rv" style="--dl:.05s"><b>Le grand concours des Ecom Awards</b><p>Tente de remporter des MacBook, Mac mini, AirPods Max et de nombreux autres cadeaux.</p></div>
+    <div class="card rv" style="--dl:.1s"><b>Des offres partenaires exclusives</b><p>Accède à des réductions et avantages négociés spécialement pour les participants des Ecom Awards.</p></div>
+  </div>
+  <div class="cta rv"><a class="btn xl" href="#billets">Réserve maintenant. Économise 50 € <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+</div></section>
+
+<section class="band" aria-label="La salle"><img class="gr2" src="img/ph/scene.jpg" alt="Un intervenant sur scène face à une salle pleine" loading="lazy"><div class="w"><div class="eb rv">Samedi 6 février 2027 · Paris</div><div class="d rv">Une salle. <em>Mille <span style="white-space:nowrap">e-commerçants.</span></em></div></div></section>
+
+<section id="programme" class="rule"><div class="w"><div class="prog">
+  <div class="stick rv"><div class="eb">Le déroulé</div><div class="d big06">06</div><p>Février 2027<span>Samedi · Paris · de 12 h à 20 h 30</span></p><p class="note" style="margin-top:22px;max-width:26ch">Programme provisoire.</p></div>
+  <div class="tl" id="tl"><i></i>
+    <div class="row"><time>12 h 00</time><div><b>Ouverture des portes</b><span>Tapis rouge, photocall, ton Ecom Playbook remis à l'entrée</span></div></div>
+    <div class="row"><time>13 h 00</time><div><b>Matteo et Nico ouvrent la journée</b><span>Le programme, les tirages et les lots</span></div></div>
+    <div class="row"><time>13 h 10</time><div><b>Masterclass 1 et 2</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>14 h 50</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>15 h 20</time><div><b>Masterclass 3 et 4</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>17 h 00</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>17 h 30</time><div><b>Masterclass 5</b><span>Avec Matteo</span></div><em>Tirage</em></div>
+    <div class="row"><time>18 h 25</time><div><b>L'association</b><span>Celle que ta place aide à financer</span></div></div>
+    <div class="row hi"><time>18 h 35</time><div><b>Cérémonie des Ecom Awards</b><span>Les films des finalistes, le vote de la salle, les trophées</span></div></div>
+    <div class="row hi"><time>19 h 10</time><div><b>Le grand tirage</b><span>Le MacBook et les lots des partenaires</span></div></div>
+    <div class="row"><time>19 h 40</time><div><b>Ecom Deals et Quick Win</b><span>Les offres des partenaires, puis des astuces publiées nulle part ailleurs</span></div></div>
+    <div class="row"><time>20 h 05</time><div><b>Cocktail, photos, interviews</b><span>Ouvert à tous, jusqu'à 20 h 30</span></div></div>
+    <div class="row"><time>20 h 30</time><div><b>Buffet VIP</b><span>Réservé aux billets VIP</span></div><em>Billets VIP</em></div>
+  </div>
+</div></div></section>
+
+<section id="awards" class="rule"><div class="w">
+  <div class="rv"><div class="eb">Ecom Awards et grand concours</div><h2 class="d">Les Oscars de l'e-commerce. <em>Et c'est la salle qui vote.</em></h2></div>
+  <div class="cats" style="margin-top:clamp(30px,4vw,50px);max-width:none">
+    <div class="card rv"><div class="n">01</div><h3 class="d">E-commerçant <em>de l'année</em></h3><p>La boutique qui a le plus marqué son marché cette année.</p></div>
+    <div class="card rv" style="--dl:.08s"><div class="n">02</div><h3 class="d">Plus belle <em>ascension</em></h3><p>Celle ou celui qui est parti de loin et qu'on n'attendait pas là.</p></div>
+  </div>
+  <div class="rv" style="margin-top:clamp(50px,7vw,90px)"><div class="eb">À gagner dans la salle</div><h2 class="d">Tout au long <em>de la journée.</em></h2></div>
+  <style>.gain .pic{height:clamp(120px,15vw,180px);display:flex;align-items:center;justify-content:center;margin-bottom:6px}.gain .pic img{max-width:80%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}</style>
+  <div class="gains">
+    <div class="card gain rv"><div class="pic"><img src="img/lots/macbook.webp" alt="MacBook" loading="lazy"></div><b>MacBook</b><span>Le grand tirage de 19 h 10</span></div>
+    <div class="card gain rv" style="--dl:.06s"><div class="pic"><img src="img/lots/mac-mini.webp" alt="Mac mini" loading="lazy"></div><b>Mac mini</b><span>Un tirage après chaque pause</span></div>
+    <div class="card gain rv" style="--dl:.12s"><div class="pic"><img src="img/lots/airpods-max.webp" alt="AirPods Max" loading="lazy"></div><b>AirPods Max</b><span>Un tirage entre les masterclass</span></div>
+  </div>
+  <p class="note" style="margin-top:18px">Et de nombreux autres cadeaux offerts par les partenaires. Tirages sans obligation d'achat, règlement en bas de page.</p>
+</div></section>
+
+<section id="impact" class="rule imp"><div class="w">
+  <div class="rv"><div class="eb">L'impact</div><h2 class="d">Une journée pour ton avenir. <em>Un impact pour le leur.</em></h2>
+  <p>En participant aux Ecom Awards, tu ne fais pas uniquement un investissement dans ton avenir.</p>
+  <p>Tu contribues également à offrir un avenir meilleur à des personnes qui en ont besoin.</p>
+  <div class="big">50 %</div><p>des bénéfices de l'événement seront reversés à une association afin de contribuer à donner un accès durable à l'eau potable.</p>
+  <p>Ensemble, montrons que l'entrepreneuriat peut changer bien plus que nos propres vies.</p></div>
+</div></section>
+
+<section id="pourtoi" class="rule"><div class="w">
+  <div class="rv"><div class="eb">Pour qui</div><h2 class="d">C'est pour toi <em>si…</em></h2></div>
+  <ul class="fit rv">
+    <li>Tu as une boutique e-commerce ou tu comptes en lancer une en 2027.</li>
+    <li>Tu veux des stratégies concrètes à appliquer, pas des discours de motivation.</li>
+    <li>Tu veux rencontrer des e-commerçants qui avancent et partagent tes ambitions.</li>
+    <li>Tu veux découvrir les méthodes et les process utilisés par les meilleurs.</li>
+    <li>Tu veux passer au niveau supérieur, que tu partes de zéro ou que tu génères déjà plusieurs millions.</li>
+    <li>Tu veux créer des connexions qui peuvent ouvrir de nouvelles portes à ton business.</li>
+    <li>Tu en as marre d'entreprendre seul derrière ton écran.</li>
+    <li>Tu veux anticiper les tendances et prendre une longueur d'avance en 2027.</li>
+    <li>Tu crois que la réussite entrepreneuriale peut aussi servir une belle cause.</li>
+  </ul>
+  <p class="sub rv" style="max-width:none"><b>Peu importe ton niveau actuel. Ce qui compte, c'est là où tu veux aller.</b></p>
+</div></section>
+
+<section id="avis" class="rule"><div class="w" style="padding-bottom:28px">
+  <div class="rv"><div class="eb">Ce que disent les membres</div><h2 class="d">41 avis. <em>Cinq étoiles.</em></h2></div>
+  <div class="wh rv"><p>Publiés sur Skool et sur Trustpilot, repris mot pour mot. Fais défiler.</p><div class="wnav"><button type="button" id="wl" aria-label="Avis précédents">←</button><button type="button" id="wr" aria-label="Avis suivants">→</button></div></div>
+</div>
+<div class="wall" id="wall" tabindex="0" role="region" aria-label="Avis de membres, à faire défiler horizontalement">
+<article class="rv2"><header><i>MA</i><div><b>Manuel allée</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">C&#x27;est plus qu&#x27;une formation, c&#x27;est une communauté qui a littéralement changé notre vie. Entre les personnes qu&#x27;on y rencontre, la formation en elle-même, le contenu, toute la value qui est à l&#x27;intérieur, c&#x27;est juste impressionnant !! Littéralement un virage à 180° pour nous. Et aujourd&#x27;hui, à nos yeux, c&#x27;est la meilleure communauté sur le marché francophone, et de loin, que ce soit en termes de qualité humaine ou de value.</p><footer><span>Sept. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AN</i><div><b>Alfredo Nogueira</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Je pourrais essayer de vous expliquer à quel point la Master family est incroyable, mais vous n&#x27;allez pas me croire tant que vous n&#x27;êtes pas dedans. C&#x27;est une vraie famille et personnellement ce groupe a changé ma vie. Merci Merci Merci !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AN</i><div><b>Anthony N</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>La formation qui fait vraiment la différence</h3><p class="tx">Le programme MASTER est de loin le meilleur écosystème que j’ai rejoint. La formation de Nicolas et Mattéo est claire, efficace, et m’a permis d’atteindre mes premiers gros résultats. Les lives hebdos débloquent vite les blocages, et la communauté est top pour l’entraide. Merci à vous et à toute l’équipe pour ce que vous faites 👌</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>TB</i><div><b>Thibault B</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur commu e-com fr de loin, j&#x27;ai pu chiffré grâce au contenu des modules en seulement quelques mois !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>O</i><div><b>Oliver</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Un accompagnement humain que je n&#x27;avais jamais connu</h3><p class="tx">J&#x27;ai 64 ans, j&#x27;ai dirigé plusieurs entreprises jusqu&#x27;à 187 salariés et j&#x27;ai déjà suivi une autre formation e-commerce, qui n&#x27;avait rien donné. Avec MASTER, la différence se voit tout de suite : on ne nous laisse pas seuls avec des vidéos. L&#x27;équipe suit réellement la progression de chaque membre et nous contacte pour faire le point. Les lives sont une mine d&#x27;or de quick wins applicables immédiatement. Les recherches et études de produits partagées chaque semaine font gagner un temps énorme. Matteo et Nico sont transparents, honnêtes, respectueux et montrent ce qui fonctionne vraiment aujourd&#x27;hui. Après un premier projet bloqué par des contraintes extérieures, MASTER m&#x27;a donné la méthode pour rebondir vite : nouvelle boutique multi-produits, offres, créatives et rigueur dans l&#x27;organisation. La communauté donne envie de se dépasser, et je suis fier de participer à cet élan français de l&#x27;e-commerce. Je recommande sans hésiter.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>NG</i><div><b>Nicolas Goffin</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Merci pour la bienveillance de la communauté 🙏 Merci à Nico et Matteo pour toute la valeur partagée à l’intérieur du Skool, et aussi pour tout ce qui est partagé gratuitement sur la chaîne YouTube. Gratitude x1000. C’est clairement la communauté n°1 sur le marché français. Hâte de vous rejoindre en live au prochain Mastermind mais avant ça, on bosse. Mes résultats, c’est juste une question de temps, parce que j’ai tout ce qu’il faut ici pour y arriver. Merci Master à toute votre équipe.</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>CL</i><div><b>Clément LE JEUNE</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Franchement vous trouverez jamais autant de value condensée pour un prix comme celui-ci ! Tu cherches à faire du réseau, à faire ton premier 1K/day, passer ta marque de 100K à 1M par mois, ... TU trouveras vraiment tout.</p><footer><span>Mars 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>ME</i><div><b>Mathieu Ecom</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Tout simplement la meilleure communauté ecom, tout y est, les process sont régulièrement mis à jour, les live sont ultra valuable, toujours une réponse à nos questions, bref un écosystème idéal pour chiffrer !</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>DD</i><div><b>Dorian Dal-zotto</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Après avoir participé au Mastermind MASTER ainsi que énormément de live et regarder beaucoup de contenu de cet écosystème, je peux vous assurer que c’est le meilleur endroit pour apprendre le ecom et côtoyer des personnes que vous ne pensez même pas côtoyer dans la réalité. Vous avez des personnes bienveillante et inspirante à portée de main à chaque instant. C’est formidable.</p><footer><span>Sept. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AS</i><div><b>Adrien Sg</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Merci pour cette communauté e-commerce ultra active ! Il y a toujours de très bonnes infos, les dernières tendances e-commerce et IA, mais surtout une vraie volonté de nous aider à progresser et à faire exploser nos résultats.</p><footer><span>Sept. 2026 · membre depuis 17 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>C</i><div><b>Céline</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Si tu veux vivre du Ecom c’est là que tu dois aller</h3><p class="tx">Master c’est le groupe dans lequel il faut être si on veut vraiment vivre du ecommerce. Ici, pas de flou ou de fausses promesses. Juste des process à appliquer.  Et avec de la persévérance et de la détermination impossible de pas y arriver. Faut juste rien lâcher et continuer jusqu’au jour où ça prend. Je n’aurai jamais atteint ces résultats sans ce Skool. Merci à toute l’équipe de Master !!</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>DM</i><div><b>Daouda Magassa</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une communauté sans pareil, des informations d’une qualité que je n’avais encore jamais vue et une bienveillance incroyable. Franchement, je n’ai jamais vu ça ailleurs. !❤️</p><footer><span>Sept. 2026 · membre pendant 11 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>EN</i><div><b>Emilien Nebout ROPIOT</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">De loin la meilleure formation et le meilleur contenu e-commerce francophone et européen. Une formation extrêmement complète, adaptée à tous les niveaux, que ce soit de 0 à 10K/day, de 10 à 30K/day ou même à 100K/day et plus. Le contenu est d’une qualité exceptionnelle, basé uniquement sur de la data concrète, actuelle et pertinente, et non sur de simples théories. Les stratégies et méthodes sont constamment mises à jour, améliorées et adaptées aux évolutions du marché. Tout est extrêmement précis, approfondi et directement applicable. On sent que chaque contenu a été pensé pour apporter un maximum de valeur et donner aux membres toutes les clés pour réussir, avec des méthodes éprouvées et fondées sur des résultats réels. Une véritable mine d’or pour n’importe quel e-commerçant, quel que soit son niveau.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>RH</i><div><b>Roman Huttin</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Vraiment une commu de fou qui se tire vers le haut et qui voit grand. Tout le temps mis à jour avec les dernières stratégies ecom 📈</p><footer><span>Sept. 2026 · membre depuis 12 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>IQ</i><div><b>Iman Qnidil</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Un groupe e-commerce incontournable à tous les niveaux !</h3><p class="tx">Que vous soyez débutant ou déjà avancé, le groupe Skool Ecom Master de Nico et Mattéo est une mine d’or. Les explications sont claires, les stratégies partagées sont concrètes, testées, et applicables rapidement. On sent qu’ils maîtrisent leur sujet, et surtout qu’ils veulent vraiment faire progresser la communauté. L’ambiance est bienveillante, les retours sont rapides, et chaque session te pousse à passer à l’action. Si tu veux sérieusement faire décoller ton business ecom, c’est l’endroit idéal.</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>JM</i><div><b>Jean Maurel</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Super comme qui aide vraiment, ce n’est pas du blabla mais du concret. De loin la meilleure skool pour l’ecom</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>HM</i><div><b>Hamza Mabc</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Tout a commencé avec le podcast Master en décembre, où j&#x27;ai commencé à découvrir les différents épisodes et la quantité de valeur partagée à chaque session, jusqu&#x27;à la Skool Master où toutes les meilleures stratégies adaptées à chaque niveau ont été regroupées. À l’intérieur, on s’entraide, on s’encourage mutuellement. Matteo et Nico sont toujours prêts à partager les dernières nouveautés du marché, sans oublier le live du samedi pour répondre à toutes les questions et échanger de la valeur en direct avec eux. Je trouve que c’est vraiment une excellente communauté et un environnement où l’on peut s’entourer de personnes partageant les mêmes objectifs, tout en étant constamment inspiré à donner le meilleur de soi-même. Merci pour toute la valeur partagée !</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AG</i><div><b>Axel Gusto</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une communauté riche en value, en bons conseils et en bienveillance. Tout est réuni pour progresser et chiffrer fort 🔥</p><footer><span>Sept. 2026 · membre depuis 5 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>MH</i><div><b>Mael Hermelo</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>TOP 🥇</h3><p class="tx">LA Meilleure communauté francophone et le contenu est au top constamment à jour ! Je recommande</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>MR</i><div><b>Melissa Ramon-Moussa</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une super commu, beaucoup d’entraide, de partage et de motivation. Ça pousse à avancer et à se dépasser. Et il y a énormément de valeur dans le contenu et les lives ! Merci !</p><footer><span>Sept. 2026 · membre depuis 24 jours</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AA</i><div><b>Anissa Agoujim</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>++++</h3><p class="tx">Meilleur eco systeme de E-com au monde le seul regret c&#x27;est ne pas les avoir connu +tôt. Tout ce qu&#x27;un entrepreneur en ecom a besoin est dans le master, toujours en mouvement, toujours des nouveautes, des mises à jour regulieres une vrai mines d&#x27;or pour apprendre 🙏🙌</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AS</i><div><b>Audrey Slama</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Excellent commu ! entraide entre les membres, values de fou sur les vidéos, lives etc !</p><footer><span>Sept. 2026 · membre depuis 6 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>A</i><div><b>Axel</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Il y a du contenu adapté à absolument tous les niveaux, ainsi que des tips et de la value, et c’est top. Peu importe son niveau, c’est toujours important de pouvoir repasser sur les bases. La commu m’a aussi fait sauter pas mal de croyances limitantes. Tu vois passer des trucs que tu n’aurais jamais osé tenter, alors que pour ceux qui les postent, c’est juste un mardi comme un autre. Un truc plus niche, mais sacrément appréciable : le support. À la moindre question, il y a toujours quelqu’un pour t’aider, et vite. C’est rare ! Point bonus : on peut papoter entre passionnés d’e-com. Merci à toute l’équipe</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>TS</i><div><b>Taoufik Saya</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Excellente communauté, très content de faire partie de la commu depuis + d’un an 🥰🙏</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>HA</i><div><b>Houssam Arfaoui</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Meilleure communauté Ecom francophone et je ne suis pas ouvert au débat. La qualité de la formation est incroyable. Tout est constamment mis à jour. Rien à dire.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>SM</i><div><b>Satenig Mungan</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Tout ce dont nous avons besoin pour apprendre, se former, et gagner de À à Z</p><footer><span>Sept. 2026 · membre depuis 18 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>LP</i><div><b>Le Petit Sava</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Incroyable et support au top.</h3><p class="tx">Incroyable, cours très complet et support au top. Je recommande vivement. Le prix est aussi très avantageux, ce qui montre que ce n’est pas une arnaque. Comparé à un cours à 3 000 €, le fait que ce soit mensuel les oblige à maintenir une bonne qualité, sinon les gens arrêtent. C’est justement ce qui prouve la qualité du cours.</p><footer><span>Oct. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>LG</i><div><b>Leonardo Guzzo</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur écosystème Ecom, avec une communauté incroyable et bienveillante !</p><footer><span>Août 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>NF</i><div><b>Nicolas Falaschi</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Une formation pépite / énormément de valeur! 🔥</h3><p class="tx">Une formation vraiment vraiment complète ! Les coachs expliquent de manière simple ! Avec leurs mots, ce qui me facilite la tâche! Pas de chipotage ! Mais par dessus tout, c’est la réactivité à la fois des coachs ! Mais aussi du support, en l’espace de 1 à 2h maximum, ils prennent le temps de me répondre et tout cela en détails ! 🔥 Les modules sont vraiment bien expliqué ! Très très clair en y allant droit au but ! Ils sont là, vraiment empathique, sans te juger et trouve LES MOTS pour te rassurer ! Et franchement, pour le prix, le nombre de vidéo et de contenu est juste colossal ! Ayant de l’expérience dans le domaine des formations depuis plus de 3 ans, j’en apprend encore des choses dans cette formation ! Ce qui change par dessus tout, c’est la valeur du programme mais aussi des personnes à l’intérieur! Tous mes blocages mentaux, mes doutes, mes peurs ont été enlevé petit à petit grâce a cet environnement ! MERCI BEAUCOUP E COM MASTER ! Vous ne le regretterez vraiment pas !!! Foncez ! //</p><footer><span>Oct. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>DE</i><div><b>Dorian EcomX</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur écosystème ecom, il y a aucun doute la dessus. Valeur infini ♾️</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>SS</i><div><b>Stéphane Seulement</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Formation incroyable</h3><p class="tx">Super formation ! 🔥 Les modules sont à jour, tout est expliqué de A à Z et c’est accessible à tous les niveaux, que tu sois débutant ou déjà expert en e-commerce. J’ai déjà pris d’autres accompagnements qui m’ont appris beaucoup de choses, mais il manquait toujours des éléments que je devais aller chercher moi-même. Avec le Master d’Ecom de Matteo, Nico et leur équipe, tout est là. On est constamment au courant des nouveautés, des améliorations et de l’actualité e-commerce. Et surtout, la communauté est incroyable : active, présente et toujours prête à aider. Niveau qualité/prix, c’est vraiment difficile de faire mieux. Déjà que leurs vidéos YouTube, c’est banger sur banger… je vous laisse imaginer le Skool 😂 Si je devais repartir de zéro, j’aurais commencé directement avec cette formation. Et gros point positif : les fondateurs sont eux-mêmes des e-commerçants avec des marques qui tournent encore aujourd’hui. Ils sont réellement sur le terrain et à jour, contrairement à certains qui accompagnent alors qu’ils ne font même plus d’e-commerce. Si vous hésitez encore, foncez. 🚀</p><footer><span>Août 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AB</i><div><b>Aidan Brd</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur skool ecom fr si vous voulez tout exploser !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>CT</i><div><b>Cousin thomas</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Meilleure communauté e-commerce en France de TRÈS loin si ce n&#x27;est même la meilleure communauté au monde ! Valeur incroyable, les lives, les ressources, les contacts juste insane...</p><footer><span>Juin 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>SB</i><div><b>Sylvain B</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Rapport qualité prix imbattable ! Meilleur commu</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>VV</i><div><b>Victor V</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Les meilleures ressources en Ecom</h3><p class="tx">Des modules bien organisés, des lives hebdomadaires pour avoir des feedbacks et poser ses questions et énormément de valeur délivrée par ceux qui chiffrent réellement en Ecom, tout ça pour un prix dérisoire. Que demander de plus ?</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>YH</i><div><b>Youssef Hammouma</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Le meilleur eco-système francophone e-commerce</p><footer><span>Août 2026 · membre depuis 17 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>DC</i><div><b>Diogo coutinho</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">The place to be en ecom Communauté avec des vrais MASTERS Je peux que conseiller, depuis plusieurs années que je suis Matheo et Nico sur YouTube c’était pour moi la suite logique d’intégrer la communauté</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>MB</i><div><b>Maxime Bd</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleure communauté ! La value est énorme 🔥</p><footer><span>Sept. 2026 · membre depuis 6 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>AH</i><div><b>Anis Hassar</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>C&#x27;est fous</h3><p class="tx">Une communauté bienveillante, avec un staff vraiment engagé à améliorer l’expérience utilisateur et à apporter un maximum de valeur. Lors des lives, ils prennent le temps de répondre en profondeur aux questions, et n’hésitent pas à partager leur contact pour aider individuellement ceux qui en ont besoin. BIG VALUE</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>DC</i><div><b>Diogo Coutinho</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleure communauté Ecom worldwide</p><footer><span>Août 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<article class="rv2"><header><i>MV</i><div><b>Mergim Vrella</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">value is worth 5-10x the price</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+</div>
+<div class="w" style="padding-block:0 clamp(70px, 10vw, 150px)"><p class="cap">Skool : 5,0 sur 5, sur 26 avis.</p></div>
+<dialog id="rvd"><form method="dialog"><button class="x" aria-label="Fermer">×</button></form><div id="rvc"></div></dialog>
+</section>
+
+
+<section id="billets" class="rule"><div class="w">
+  <div class="rv" style="text-align:center"><div class="eb">Ta place</div><h2 class="d" style="margin-inline:auto">Réserve maintenant. <em>Économise 50 €.</em></h2></div>
+  <div class="tix" style="margin-top:clamp(30px,4vw,50px)">
+    <div class="card tk main rv"><div><div class="eb">Early bird · 50 places à ce prix</div><div class="ebs ebl"></div><h3>Billet journée</h3></div><div class="pr"><s>147 €</s>97 €</div><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>heures</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div><ul><li>Les 5 masterclass et les questions-réponses</li><li>The Ecom Playbook 2027</li><li>La cérémonie des Ecom Awards</li><li>Les tirages : MacBook, Mac mini, AirPods Max</li><li>Les offres partenaires et le cadeau mystère</li></ul><div><button class="btn xl" type="button" data-tk="Early bird">Réserve maintenant. Économise 50 € <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
+    <div class="card tk vip rv" style="--dl:.08s"><div><div class="eb">100 places</div><h3>VIP</h3></div><div class="pr">697 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Buffet VIP à 20 h 30</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button></div></div>
+  </div>
+  <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Transport et hébergement à ta charge.</p>
+</div></section>
+
+<section id="faq" class="rule"><div class="w"><div class="prog">
+  <div class="stick rv"><div class="eb">Questions</div><h2 class="d">Avant de <em>venir.</em></h2></div>
+  <div>
+    <details open><summary>C'est pour qui ?</summary><p>Pour les e-commerçants francophones, du premier produit à la boutique qui vend déjà tous les jours.</p></details>
+    <details><summary>Je débute. Est-ce que je vais suivre ?</summary><p>Oui. Chaque intervenant part d'un cas concret, et tu repars avec son framework écrit. Tu peux le relire chez toi, à ton rythme.</p></details>
+    <details><summary>Pourquoi venir en vrai, alors qu'il y a des vidéos partout ?</summary><p>Parce qu'une vidéo ne répond pas à ta question. Ici, tu as 15 minutes pour la poser, à chaque intervention, et une salle de commerçants avec qui en parler.</p></details>
+    <details><summary>Qu'est-ce que je repars avec, concrètement ?</summary><p>5 frameworks, le livre ECOM PLAYBOOK 2027, les ECOM DEALS de nos partenaires et les contacts de la journée.</p></details>
+    <details><summary>Je ne peux pas lâcher ma boutique un samedi.</summary><p>La journée commence à 12 h et finit à 20 h 30. Une après-midi, pour une année de méthode.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>97 € en early bird (50 places), puis 147 €. Le billet VIP est à 697 € (100 places). Transport et hébergement à ta charge.</p></details>
+    <details><summary>Où et quand ?</summary><p>Le samedi 6 février 2027, à Paris, de 12 h à 20 h 30. L'adresse exacte t'est envoyée par e-mail.</p></details>
+    <details><summary>Est-ce que je peux être remboursé ?</summary><p>Les conditions de remboursement figurent dans les conditions de vente, affichées avant le paiement.</p></details>
+    <details><summary>Comment marchent les tirages au sort ?</summary><p>Ils sont sans obligation d'achat. Le règlement complet est disponible en bas de page.</p></details>
+    <details><summary>Comment sont choisis les lauréats des Ecom Awards ?</summary><p>6 finalistes sont sélectionnés parmi les candidatures. Le jour J, le jury vote pour moitié et la salle pour l'autre moitié.</p></details>
+    <details><summary>Où va l'argent pour l'association ?</summary><p>50 % des bénéfices de la journée sont reversés à une association qui donne un accès durable à l'eau potable. Son nom est annoncé avant l'événement.</p></details>
+  </div>
+</div></div></section>
+
+<section class="end rule"><img class="endbg gr" src="img/ph/d-salle2.jpg" alt="" loading="lazy"><div class="w">
+  <div class="eb rv">Samedi 6 février 2027 · Paris</div>
+  <h2 class="d rv">Prêt à repartir avec <em>ton plan 2027 ?</em></h2>
+  <p class="rv" style="margin:0 auto 26px;color:var(--fg);font-size:18px">Un samedi à Paris. 5 frameworks. Une salle de commerçants qui avancent.</p>
+  <div class="cta rv" style="margin-top:0"><a class="btn xl" href="#billets">Réserve ma place <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+  <div class="tagl">MASTER, l'élite de l'e-com FR</div>
+  <div class="giant" aria-hidden="true">2027</div>
+</div></section>
+
+<footer><div class="w"><span>Ecom Awards 2027, un événement MASTER</span><span>Règlement · Conditions de vente · Confidentialité</span></div></footer>
+<div class="mcta on" id="mcta"><div><b>6 février · Paris · 97 €</b><span class="ebl"></span></div><a class="btn" href="#billets">Réserver <span>↗</span></a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3400); };
+
+// Early bird : fin provisoire le 31 décembre 2026, 23 h 59, heure de Paris. Changer EB et le texte « 31 décembre » quand la date est validée.
+{ const EB = Date.UTC(2026, 11, 31, 22, 59), ebt = () => { const s = Math.max(0, EB - Date.now()) / 1000, v = { j: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: Math.floor(s) % 60 };
+    $$(".ebc b").forEach(b => b.textContent = String(v[b.dataset.e]).padStart(b.dataset.e === "j" ? 1 : 2, "0")); const d = Math.ceil(s / 86400); $$(".ebl").forEach(el => el.textContent = s <= 0 ? "early bird terminé" : d > 1 ? `plus que ${d} jours à ce prix` : "dernier jour à ce prix"); };
+  ebt(); setInterval(ebt, 1000); }
+
+// Ce qui suit le défilement : le trait du programme, la photo de salle, la pellicule
+const tl = $("#tl"), tli = tl.querySelector("i"), bands = $$(".band"), reel = $("#reel"), rrows = $$("#reel .rw");
+let queued = false;
+const frame = () => { queued = false; const vh = innerHeight;
+  let r = tl.getBoundingClientRect(); tli.style.height = clamp((vh * .6 - r.top) / r.height) * 100 + "%";
+  if (reduce) return;
+  bands.forEach(bd => { const q = bd.getBoundingClientRect(); if (q.bottom < 0 || q.top > vh) return; bd.firstElementChild.style.transform = `translateY(${(clamp((vh - q.top) / (vh + q.height)) - .5) * -14}%)`; });
+  const rq = reel.getBoundingClientRect(); if (rq.bottom > 0 && rq.top < vh) { const k = clamp((vh - rq.top) / (vh + rq.height)); rrows[0].style.transform = `translateX(${-k * 24}vw)`; rrows[1].style.transform = `translateX(${-24 + k * 24}vw)`; } };
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); frame();
+
+// Apparitions
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in"); }), { threshold: .12 });
+$$(".rv").forEach(e => io.observe(e));
+$$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
+
+// Billetterie (maquette : rien n'est vendu ici)
+$$("[data-tk]").forEach(b => b.addEventListener("click", () => toast("Billet " + b.dataset.tk + " : la billetterie ouvre bientôt.")));
+
+// Avis : flèches et fenêtre « Lire la suite »
+{ const wall = $("#wall"), by = d => wall.scrollBy({ left: d * Math.min(wall.clientWidth * .8, 830), behavior: reduce ? "auto" : "smooth" }); $("#wl").addEventListener("click", () => by(-1)); $("#wr").addEventListener("click", () => by(1));
+  const dlg = $("#rvd"), box = $("#rvc"), mark = () => $$(".wall .rv2").forEach(c => { const x = c.querySelector(".tx"); c.querySelector(".more").hidden = x.scrollHeight <= x.clientHeight + 2; });
+  mark(); addEventListener("resize", mark); if (document.fonts) document.fonts.ready.then(mark);
+  wall.addEventListener("click", e => { const m = e.target.closest(".more"); if (!m) return; box.innerHTML = ""; box.append(m.closest(".rv2").cloneNode(true)); dlg.showModal(); }); }
+
+requestAnimationFrame(() => document.body.classList.add("go"));
+</script>
