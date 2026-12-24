@@ -1,7 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
-<title>Ecom Awards 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecom Awards 2027 · Paris, samedi 6 février</title>
+<meta name="description" content="Samedi 6 février 2027 à Paris : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
 <meta name="robots" content="noindex">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0b0806">
+<link rel="canonical" href="https://masterpodcast2025.github.io/ecom-awards/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Ecom Awards by MASTER">
+<meta property="og:url" content="https://masterpodcast2025.github.io/ecom-awards/">
+<meta property="og:title" content="Ecom Awards 2027 · Paris, samedi 6 février">
+<meta property="og:description" content="Samedi 6 février 2027 à Paris : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
+<meta property="og:image" content="https://masterpodcast2025.github.io/ecom-awards/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://masterpodcast2025.github.io/ecom-awards/partage.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Manrope:wght@300..700&display=swap">
 <style>
 /* Direction Ambre : noir chaud, lueur ambre qui monte du coin bas gauche, titres en capitales serrées,
@@ -310,6 +331,8 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 .imp .big { font-size: clamp(72px, 11vw, 160px); }
 @media (max-width: 860px) { .tix { grid-template-columns: 1fr; } .hero .tro { order: 2; height: 250px; margin: 26px auto 0; } .h1 { font-size: clamp(28px, 7.6vw, 40px); max-width: none; } h2.d { font-size: clamp(25px, 6.6vw, 34px); } .price { margin: 20px 0 14px; } .proof { margin-top: 22px; } .get .card { padding: 20px; } }
 </style>
+</head>
+<body>
 
 <div class="amb" aria-hidden="true"></div>
 <div class="bar on" id="bar"><div class="w">
@@ -490,6 +513,7 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
     <div class="card tk main rv"><div><div class="eb">Early bird · 50 places à ce prix</div><div class="ebs ebl"></div><h3>Billet journée</h3></div><div class="pr"><s>147 €</s>97 €</div><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>heures</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div><ul><li>Les 5 masterclass et les questions-réponses</li><li>The Ecom Playbook 2027</li><li>La cérémonie des Ecom Awards</li><li>Les tirages : MacBook, Mac mini, AirPods Max</li><li>Les offres partenaires et le cadeau mystère</li></ul><div><button class="btn xl" type="button" data-tk="Early bird">Réserve maintenant. Économise 50 € <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
     <div class="card tk vip rv" style="--dl:.08s"><div><div class="eb">100 places</div><h3>VIP</h3></div><div class="pr">697 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Buffet VIP à 20 h 30</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button></div></div>
   </div>
+  <div id="module-billets" hidden style="margin-top:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff"><iframe title="Billetterie des Ecom Awards 2027" loading="lazy" style="display:block;width:100%;height:min(1100px,90vh);border:0"></iframe></div>
   <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Transport et hébergement à ta charge.</p>
 </div></section>
 
@@ -549,8 +573,9 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 $$(".rv").forEach(e => io.observe(e));
 $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
 
-// Billetterie (maquette : rien n'est vendu ici)
-$$("[data-tk]").forEach(b => b.addEventListener("click", () => toast("Billet " + b.dataset.tk + " : la billetterie ouvre bientôt.")));
+// Billetterie : tant que YURPLAN est vide, les boutons affichent « ouvre bientôt » ; sinon ils ouvrent le module sous les cartes
+const YURPLAN = '';
+$$("[data-tk]").forEach(b => b.addEventListener("click", () => { if (!YURPLAN) return toast("Billet " + b.dataset.tk + " : la billetterie ouvre bientôt."); const m = $("#module-billets"), f = m.querySelector("iframe"); if (!f.src) f.src = YURPLAN; m.hidden = false; m.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
 
 // Avis : flèches et fenêtre « Lire la suite »
 { const wall = $("#wall"), by = d => wall.scrollBy({ left: d * Math.min(wall.clientWidth * .8, 830), behavior: reduce ? "auto" : "smooth" }); $("#wl").addEventListener("click", () => by(-1)); $("#wr").addEventListener("click", () => by(1));
@@ -560,3 +585,5 @@ $$("[data-tk]").forEach(b => b.addEventListener("click", () => toast("Billet " +
 
 requestAnimationFrame(() => document.body.classList.add("go"));
 </script>
+</body>
+</html>
