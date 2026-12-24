@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ecom Awards 2027 · Paris, samedi 6 février</title>
-<meta name="description" content="Samedi 6 février 2027 à Paris : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
+<title>Ecom Awards 2027 · Samedi 6 février</title>
+<meta name="description" content="Samedi 6 février 2027 : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0806">
 <link rel="canonical" href="https://ecom-awards.com/">
@@ -14,8 +14,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Ecom Awards by MASTER">
 <meta property="og:url" content="https://ecom-awards.com/">
-<meta property="og:title" content="Ecom Awards 2027 · Paris, samedi 6 février">
-<meta property="og:description" content="Samedi 6 février 2027 à Paris : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
+<meta property="og:title" content="Ecom Awards 2027 · Samedi 6 février">
+<meta property="og:description" content="Samedi 6 février 2027 : 5 masterclass, la cérémonie des Ecom Awards et plus de 1 000 participants. Un événement MASTER.">
 <meta property="og:image" content="https://ecom-awards.com/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -255,7 +255,7 @@ body:not(.go) .title .ch, body:not(.go) .top, body:not(.go) .bot, body:not(.go) 
 .ebc { justify-content: flex-start; margin: -4px 0 2px; gap: 16px; } .ebc b { font-size: 26px; color: var(--acc); }
 
 .who b { font-size: clamp(20px, 2vw, 28px); }
-.ebs { font-size: 13px; color: var(--fg); margin-top: 6px; } .ebs::first-letter { text-transform: uppercase; }
+/* Early bird sans date de fin validée : décomptes masqués. Retirer cette règle le jour où la date est fixée. */ .ebc, .ebl, .ebs { display: none !important; } .ebs { font-size: 13px; color: var(--fg); margin-top: 6px; } .ebs::first-letter { text-transform: uppercase; }
 
 /* Avis : deux rangées de cartes strictement identiques, qui défilent sur le côté. Le texte trop long est coupé et s'ouvre dans une fenêtre */
 .wh { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; } .wh p { color: var(--fg); }
@@ -315,7 +315,7 @@ section > .w { padding-block: clamp(56px, 7.5vw, 112px); }
 .imp { background: radial-gradient(70% 90% at 50% 100%, rgba(var(--gl),.34), transparent 70%); } .imp .w { text-align: center; } .imp h2 { max-width: 18ch; margin-inline: auto; } .imp p { margin: 16px auto 0; font-size: 17px; } .imp .big { font-family: var(--fd); font-weight: 600; font-size: clamp(90px, 15vw, 230px); letter-spacing: -.07em; line-height: .84; color: var(--acc); margin-top: 30px; } .imp .big + p { color: var(--fg); margin-top: 6px; }
 .fit { list-style: none; padding: 0; margin: clamp(30px, 4vw, 50px) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .fit li { padding: 17px 0 17px 34px; border-top: 1px solid var(--line); position: relative; font-size: 17px; color: var(--fg); line-height: 1.35; } .fit li::before { content: "✓"; position: absolute; left: 2px; top: 16px; color: var(--acc); font-weight: 700; }
 @media (max-width: 820px) { .fit { grid-template-columns: 1fr; } }
-.tix { grid-template-columns: 1.15fr .85fr; max-width: 980px; } .tk .pr s { font-size: .42em; color: var(--mut); font-weight: 500; margin-right: 12px; letter-spacing: -.04em; } .tk.main { background: linear-gradient(150deg, rgba(var(--ar),.26), rgba(var(--pan),.72) 62%); border-color: rgba(var(--ar),.55); }
+.tix { grid-template-columns: 1.15fr .85fr .85fr; max-width: 1240px; } @media (max-width: 1100px) and (min-width: 861px) { .tix { grid-template-columns: 1fr 1fr; } .tix .main { grid-column: 1 / -1; } } .tk .pr s { font-size: .42em; color: var(--mut); font-weight: 500; margin-right: 12px; letter-spacing: -.04em; } .tk.main { background: linear-gradient(150deg, rgba(var(--ar),.26), rgba(var(--pan),.72) 62%); border-color: rgba(var(--ar),.55); }
 .end .tagl { font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--fg); margin-top: clamp(40px, 6vw, 70px); } .end .giant { margin-top: 10px; }
 .pick { display: none; }
 /* Titres : plus petits et plus aérés, pour qu'une phrase entière se lise d'un coup d'œil */
@@ -337,16 +337,16 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 <div class="amb" aria-hidden="true"></div>
 <div class="bar on" id="bar"><div class="w">
   <a class="logo" href="#top"><svg viewBox="44 44 77 69" aria-hidden="true"><path d="M45.92,55.83h15.31l16.9,23.54c8.38-11.07,16.75-22.14,25.13-33.22h15.74c-13.62,17.62-27.25,35.24-40.87,52.86-10.74-14.39-21.47-28.79-32.21-43.18Z"/><path d="M45.81,68.98c4.64,6.02,9.28,12.04,13.92,18.06v24.39h-13.92v-42.45Z"/><path d="M96.36,88.18c4.64-6.11,9.28-12.23,13.92-18.34v41.59h-13.92v-23.25Z"/></svg><span>Ecom Awards<small>BY MASTER</small></span></a>
-  <div class="mid2"><span>Early bird <b>97 €</b> jusqu'au 31 décembre, ensuite 147 €</span><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>h</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div></div>
-  <a class="btn" href="#billets">Réserve ma place <span>↗</span></a>
+  <div class="mid2"><span>Early bird <b>97 €</b> au lieu de 147 €</span><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>h</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div></div>
+  <a class="btn" href="#module-billets">Réserve ma place <span>↗</span></a>
 </div></div>
 
 <header class="hero w" id="top"><div class="hg">
   <div>
-    <div class="eb">Ecom Awards 2027 · Samedi 6 février · Paris</div>
+    <div class="eb">Ecom Awards 2027 · Samedi 6 février</div>
     <h1 class="d h1">Si tu ne devais faire qu'un seul événement e-commerce en 2027, <em>ce serait celui-ci.</em></h1>
-    <div class="price"><s>147 €</s><b>97 €</b><span>Early bird<i>Valable jusqu'au 31 décembre</i></span></div>
-    <a class="btn xl" href="#billets">Réserve maintenant. Économise 50 € <span>↗</span></a>
+    <div class="price"><s>147 €</s><b>97 €</b><span>Early bird</span></div>
+    <a class="btn xl" href="#module-billets">Réserve maintenant. Économise 50 € <span>↗</span></a>
     <div class="heart">50 % des bénéfices reversés à une association</div>
     <div class="proof"><div class="avs"><img src="img/matteo.jpg" alt=""><img src="img/nico.jpg" alt=""><i>AS</i></div><span><b>Alex Shane, Matteo</b> et l'élite de l'e-commerce FR seront présents</span></div>
   </div>
@@ -379,7 +379,7 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 <div class="w" style="padding-top:0"><p class="cap">Mastermind MASTER, Dubaï, octobre 2026.</p></div></section>
 
 <section id="recois" class="rule"><div class="w">
-  <div class="rv"><div class="eb">Ce que tu reçois</div><h2 class="d">Bien plus qu'un <em>simple</em> billet de conférence.</h2><p class="sub">Tout ce qui t'attend le 6 février à Paris.</p></div>
+  <div class="rv"><div class="eb">Ce que tu reçois</div><h2 class="d">Bien plus qu'un <em>simple</em> billet de conférence.</h2><p class="sub">Tout ce qui t'attend le 6 février.</p></div>
   <div class="get">
     <div class="card rv"><b>5 masterclass exclusives + accès aux ressources des experts</b><p>Découvre leurs stratégies, leurs process et repars avec des ressources concrètes à appliquer dans ton business.</p></div>
     <div class="card rv" style="--dl:.05s"><b>Des sessions de questions-réponses</b><p>Pose directement tes questions aux experts et bénéficie de leur expérience.</p></div>
@@ -391,27 +391,27 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
     <div class="card rv" style="--dl:.05s"><b>Le grand concours des Ecom Awards</b><p>Tente de remporter des MacBook, Mac mini, AirPods Max et de nombreux autres cadeaux.</p></div>
     <div class="card rv" style="--dl:.1s"><b>Des offres partenaires exclusives</b><p>Accède à des réductions et avantages négociés spécialement pour les participants des Ecom Awards.</p></div>
   </div>
-  <div class="cta rv"><a class="btn xl" href="#billets">Réserve maintenant. Économise 50 € <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+  <div class="cta rv"><a class="btn xl" href="#module-billets">Réserve maintenant. Économise 50 € <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
 </div></section>
 
-<section class="band" aria-label="La salle"><img class="gr2" src="img/ph/scene.jpg" alt="Un intervenant sur scène face à une salle pleine" loading="lazy"><div class="w"><div class="eb rv">Samedi 6 février 2027 · Paris</div><div class="d rv">Une salle. <em>Mille <span style="white-space:nowrap">e-commerçants.</span></em></div></div></section>
+<section class="band" aria-label="La salle"><img class="gr2" src="img/ph/scene.jpg" alt="Un intervenant sur scène face à une salle pleine" loading="lazy"><div class="w"><div class="eb rv">Samedi 6 février 2027</div><div class="d rv">Une salle. <em>Mille <span style="white-space:nowrap">e-commerçants.</span></em></div></div></section>
 
 <section id="programme" class="rule"><div class="w"><div class="prog">
-  <div class="stick rv"><div class="eb">Le déroulé</div><div class="d big06">06</div><p>Février 2027<span>Samedi · Paris · de 12 h à 20 h 30</span></p><p class="note" style="margin-top:22px;max-width:26ch">Programme provisoire.</p></div>
+  <div class="stick rv"><div class="eb">Le déroulé</div><div class="d big06">06</div><p>Février 2027<span>Samedi</span></p><p class="note" style="margin-top:22px;max-width:26ch">Programme provisoire. Les horaires te sont envoyés par email.</p></div>
   <div class="tl" id="tl"><i></i>
-    <div class="row"><time>12 h 00</time><div><b>Ouverture des portes</b><span>Tapis rouge, photocall, ton Ecom Playbook remis à l'entrée</span></div></div>
-    <div class="row"><time>13 h 00</time><div><b>Matteo et Nico ouvrent la journée</b><span>Le programme, les tirages et les lots</span></div></div>
-    <div class="row"><time>13 h 10</time><div><b>Masterclass 1 et 2</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
-    <div class="row"><time>14 h 50</time><div><b>Pause et networking</b><span>30 min</span></div></div>
-    <div class="row"><time>15 h 20</time><div><b>Masterclass 3 et 4</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
-    <div class="row"><time>17 h 00</time><div><b>Pause et networking</b><span>30 min</span></div></div>
-    <div class="row"><time>17 h 30</time><div><b>Masterclass 5</b><span>Avec Matteo</span></div><em>Tirage</em></div>
-    <div class="row"><time>18 h 25</time><div><b>L'association</b><span>Celle que ta place aide à financer</span></div></div>
-    <div class="row hi"><time>18 h 35</time><div><b>Cérémonie des Ecom Awards</b><span>Les films des finalistes, le vote de la salle, les trophées</span></div></div>
-    <div class="row hi"><time>19 h 10</time><div><b>Le grand tirage</b><span>Le MacBook et les lots des partenaires</span></div></div>
-    <div class="row"><time>19 h 40</time><div><b>Ecom Deals et Quick Win</b><span>Les offres des partenaires, puis des astuces publiées nulle part ailleurs</span></div></div>
-    <div class="row"><time>20 h 05</time><div><b>Cocktail, photos, interviews</b><span>Ouvert à tous, jusqu'à 20 h 30</span></div></div>
-    <div class="row"><time>20 h 30</time><div><b>Buffet VIP</b><span>Réservé aux billets VIP</span></div><em>Billets VIP</em></div>
+    <div class="row"><time>01</time><div><b>Ouverture des portes</b><span>Tapis rouge, photocall, ton Ecom Playbook remis à l'entrée</span></div></div>
+    <div class="row"><time>02</time><div><b>Matteo et Nico ouvrent la journée</b><span>Le programme, les tirages et les lots</span></div></div>
+    <div class="row"><time>03</time><div><b>Masterclass 1 et 2</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>04</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>05</time><div><b>Masterclass 3 et 4</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>06</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>07</time><div><b>Masterclass 5</b><span>Avec Matteo</span></div><em>Tirage</em></div>
+    <div class="row"><time>08</time><div><b>L'association</b><span>Celle que ta place aide à financer</span></div></div>
+    <div class="row hi"><time>09</time><div><b>Cérémonie des Ecom Awards</b><span>Les films des finalistes, le vote de la salle, les trophées</span></div></div>
+    <div class="row hi"><time>10</time><div><b>Le grand tirage</b><span>Le MacBook et les lots des partenaires</span></div></div>
+    <div class="row"><time>11</time><div><b>Ecom Deals et Quick Win</b><span>Les offres des partenaires, puis des astuces publiées nulle part ailleurs</span></div></div>
+    <div class="row"><time>12</time><div><b>Cocktail, photos, interviews</b><span>Ouvert à tous</span></div></div>
+    <div class="row"><time>13</time><div><b>Cocktail dînatoire VIP</b><span>Réservé aux billets VIP</span></div><em>Billets VIP</em></div>
   </div>
 </div></div></section>
 
@@ -424,7 +424,7 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
   <div class="rv" style="margin-top:clamp(50px,7vw,90px)"><div class="eb">À gagner dans la salle</div><h2 class="d">Tout au long <em>de la journée.</em></h2></div>
   <style>.gain .pic{height:clamp(120px,15vw,180px);display:flex;align-items:center;justify-content:center;margin-bottom:6px}.gain .pic img{max-width:80%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}</style>
   <div class="gains">
-    <div class="card gain rv"><div class="pic"><img src="img/lots/macbook.webp" alt="MacBook" loading="lazy"></div><b>MacBook</b><span>Le grand tirage de 19 h 10</span></div>
+    <div class="card gain rv"><div class="pic"><img src="img/lots/macbook.webp" alt="MacBook" loading="lazy"></div><b>MacBook</b><span>Le grand tirage</span></div>
     <div class="card gain rv" style="--dl:.06s"><div class="pic"><img src="img/lots/mac-mini.webp" alt="Mac mini" loading="lazy"></div><b>Mac mini</b><span>Un tirage après chaque pause</span></div>
     <div class="card gain rv" style="--dl:.12s"><div class="pic"><img src="img/lots/airpods-max.webp" alt="AirPods Max" loading="lazy"></div><b>AirPods Max</b><span>Un tirage entre les masterclass</span></div>
   </div>
@@ -510,11 +510,18 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 <section id="billets" class="rule"><div class="w">
   <div class="rv" style="text-align:center"><div class="eb">Ta place</div><h2 class="d" style="margin-inline:auto">Réserve maintenant. <em>Économise 50 €.</em></h2></div>
   <div class="tix" style="margin-top:clamp(30px,4vw,50px)">
-    <div class="card tk main rv"><div><div class="eb">Early bird · 50 places à ce prix</div><div class="ebs ebl"></div><h3>Billet journée</h3></div><div class="pr"><s>147 €</s>97 €</div><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>heures</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div><ul><li>Les 5 masterclass et les questions-réponses</li><li>The Ecom Playbook 2027</li><li>La cérémonie des Ecom Awards</li><li>Les tirages : MacBook, Mac mini, AirPods Max</li><li>Les offres partenaires et le cadeau mystère</li></ul><div><button class="btn xl" type="button" data-tk="Early bird">Réserve maintenant. Économise 50 € <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
-    <div class="card tk vip rv" style="--dl:.08s"><div><div class="eb">100 places</div><h3>VIP</h3></div><div class="pr">697 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Buffet VIP à 20 h 30</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button></div></div>
+    <div class="card tk main rv"><div><div class="eb">Early bird</div><div class="ebs ebl"></div><h3>Billet journée</h3></div><div class="pr"><s>147 €</s>97 €</div><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>heures</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div><ul><li>Les 5 masterclass et les questions-réponses</li><li>The Ecom Playbook 2027</li><li>La cérémonie des Ecom Awards</li><li>Les tirages : MacBook, Mac mini, AirPods Max</li><li>Les offres partenaires et le cadeau mystère</li></ul><div><button class="btn xl" type="button" data-tk="Early bird">Réserve maintenant. Économise 50 € <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
+    <div class="card tk rv" style="--dl:.08s"><div><div class="eb">Places devant</div><h3>Premium</h3></div><div class="pr">229 €</div><ul><li>Tout le billet journée</li><li>Une place devant, près de la scène</li></ul><div><button class="btn w1" type="button" data-tk="Premium">Réserve ma place devant <span>↗</span></button></div></div>
+    <div class="card tk vip rv" style="--dl:.16s"><div><div class="eb">60 places</div><h3>VIP</h3></div><div class="pr">697 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Cocktail dînatoire</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button></div></div>
   </div>
-  <div id="module-billets" hidden style="margin-top:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff"><iframe title="Billetterie des Ecom Awards 2027" loading="lazy" style="display:block;width:100%;height:min(1100px,90vh);border:0"></iframe></div>
-  <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Transport et hébergement à ta charge.</p>
+  <div id="module-billets" style="margin-top:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;scroll-margin-top:84px">
+<div class="yurplan-widget-container" style="padding: 16px;">
+    <iframe src="https://billetterie.yurplan.com/events/Ecom-Awards-2027/215376/tickets/widget?widget=dGlja2V0aW5nV2lkZ2V0WXBfMjEzMzQ3XzIxOTM5NA%3D%3D&amp;from=widget_219394&amp;wversion=1&amp;culture=fr" width="100%" height="100%" scrolling="auto" frameborder="0" class="yurplan-widget" id="yurplan-widget-219394" data-id="219394" title="Billetterie des Ecom Awards 2027" style="display:block;min-height:640px"></iframe>
+    <a href="https://yurplan.com/billetterie-en-ligne?utm_source=produit_yurplan&amp;utm_medium=widget&amp;utm_campaign=lien-billetterie" target="_blank" rel="noopener" class="yurplan-widget-link-219394">Logiciel de gestion d'événements</a>
+</div>
+<script type="text/javascript" src="https://assets.yurplan.com/yurplan-v1/dist/widget.js"></script>
+  </div>
+  <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Le billet journée est à 97 € en early bird et à 147 € en tarif standard. Il passe à 197 € à partir du 23 janvier. Transport et hébergement à ta charge.</p>
 </div></section>
 
 <section id="faq" class="rule"><div class="w"><div class="prog">
@@ -524,9 +531,9 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
     <details><summary>Je débute. Est-ce que je vais suivre ?</summary><p>Oui. Chaque intervenant part d'un cas concret, et tu repars avec son framework écrit. Tu peux le relire chez toi, à ton rythme.</p></details>
     <details><summary>Pourquoi venir en vrai, alors qu'il y a des vidéos partout ?</summary><p>Parce qu'une vidéo ne répond pas à ta question. Ici, tu as 15 minutes pour la poser, à chaque intervention, et une salle de commerçants avec qui en parler.</p></details>
     <details><summary>Qu'est-ce que je repars avec, concrètement ?</summary><p>5 frameworks, le livre ECOM PLAYBOOK 2027, les ECOM DEALS de nos partenaires et les contacts de la journée.</p></details>
-    <details><summary>Je ne peux pas lâcher ma boutique un samedi.</summary><p>La journée commence à 12 h et finit à 20 h 30. Une après-midi, pour une année de méthode.</p></details>
-    <details><summary>Combien ça coûte ?</summary><p>97 € en early bird (50 places), puis 147 €. Le billet VIP est à 697 € (100 places). Transport et hébergement à ta charge.</p></details>
-    <details><summary>Où et quand ?</summary><p>Le samedi 6 février 2027, à Paris, de 12 h à 20 h 30. L'adresse exacte t'est envoyée par e-mail.</p></details>
+    <details><summary>Je ne peux pas lâcher ma boutique un samedi.</summary><p>Tout tient sur un seul samedi. Une après-midi, pour une année de méthode.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>97 € en early bird, 147 € en tarif standard, puis 197 € à partir du 23 janvier. La place premium, devant, est à 229 €. Le billet VIP est à 697 € (60 places), cocktail dînatoire compris. Transport et hébergement à ta charge.</p></details>
+    <details><summary>Où et quand ?</summary><p>Le samedi 6 février 2027. Les horaires définitifs et l'adresse exacte te sont envoyés par e-mail.</p></details>
     <details><summary>Est-ce que je peux être remboursé ?</summary><p>Les conditions de remboursement figurent dans les conditions de vente, affichées avant le paiement.</p></details>
     <details><summary>Comment marchent les tirages au sort ?</summary><p>Ils sont sans obligation d'achat. Le règlement complet est disponible en bas de page.</p></details>
     <details><summary>Comment sont choisis les lauréats des Ecom Awards ?</summary><p>6 finalistes sont sélectionnés parmi les candidatures. Le jour J, le jury vote pour moitié et la salle pour l'autre moitié.</p></details>
@@ -535,16 +542,16 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 </div></div></section>
 
 <section class="end rule"><img class="endbg gr" src="img/ph/d-salle2.jpg" alt="" loading="lazy"><div class="w">
-  <div class="eb rv">Samedi 6 février 2027 · Paris</div>
+  <div class="eb rv">Samedi 6 février 2027</div>
   <h2 class="d rv">Prêt à repartir avec <em>ton plan 2027 ?</em></h2>
-  <p class="rv" style="margin:0 auto 26px;color:var(--fg);font-size:18px">Un samedi à Paris. 5 frameworks. Une salle de commerçants qui avancent.</p>
-  <div class="cta rv" style="margin-top:0"><a class="btn xl" href="#billets">Réserve ma place <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+  <p class="rv" style="margin:0 auto 26px;color:var(--fg);font-size:18px">Un samedi. 5 frameworks. Une salle de commerçants qui avancent.</p>
+  <div class="cta rv" style="margin-top:0"><a class="btn xl" href="#module-billets">Réserve ma place <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
   <div class="tagl">MASTER, l'élite de l'e-com FR</div>
   <div class="giant" aria-hidden="true">2027</div>
 </div></section>
 
 <footer><div class="w"><span>Ecom Awards 2027, un événement MASTER</span><span>Règlement · Conditions de vente · Confidentialité</span></div></footer>
-<div class="mcta on" id="mcta"><div><b>6 février · Paris · 97 €</b><span class="ebl"></span></div><a class="btn" href="#billets">Réserver <span>↗</span></a></div>
+<div class="mcta on" id="mcta"><div><b>6 février · 97 €</b><span class="ebl"></span></div><a class="btn" href="#module-billets">Réserver <span>↗</span></a></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -552,7 +559,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3400); };
 
-// Early bird : fin provisoire le 31 décembre 2026, 23 h 59, heure de Paris. Changer EB et le texte « 31 décembre » quand la date est validée.
+// Early bird : aucune date de fin validée. Les décomptes sont masqués en CSS (.ebc, .ebl, .ebs) ; la date ci-dessous ne s'affiche nulle part.
 { const EB = Date.UTC(2026, 11, 31, 22, 59), ebt = () => { const s = Math.max(0, EB - Date.now()) / 1000, v = { j: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: Math.floor(s) % 60 };
     $$(".ebc b").forEach(b => b.textContent = String(v[b.dataset.e]).padStart(b.dataset.e === "j" ? 1 : 2, "0")); const d = Math.ceil(s / 86400); $$(".ebl").forEach(el => el.textContent = s <= 0 ? "early bird terminé" : d > 1 ? `plus que ${d} jours à ce prix` : "dernier jour à ce prix"); };
   ebt(); setInterval(ebt, 1000); }
@@ -573,9 +580,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 $$(".rv").forEach(e => io.observe(e));
 $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
 
-// Billetterie : tant que YURPLAN est vide, les boutons affichent « ouvre bientôt » ; sinon ils ouvrent le module sous les cartes
-const YURPLAN = '';
-$$("[data-tk]").forEach(b => b.addEventListener("click", () => { if (!YURPLAN) return toast("Billet " + b.dataset.tk + " : la billetterie ouvre bientôt."); const m = $("#module-billets"), f = m.querySelector("iframe"); if (!f.src) f.src = YURPLAN; m.hidden = false; m.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }));
+// Billetterie : les boutons des cartes amènent au module Yurplan, sous les cartes
+$$("[data-tk]").forEach(b => b.addEventListener("click", () => $("#module-billets").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })));
 
 // Avis : flèches et fenêtre « Lire la suite »
 { const wall = $("#wall"), by = d => wall.scrollBy({ left: d * Math.min(wall.clientWidth * .8, 830), behavior: reduce ? "auto" : "smooth" }); $("#wl").addEventListener("click", () => by(-1)); $("#wr").addEventListener("click", () => by(1));
