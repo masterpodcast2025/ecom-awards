@@ -392,6 +392,79 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
 @media (max-width: 820px) { .lots { grid-template-columns: 1fr; grid-template-rows: none; } .lot.big { grid-row: auto; } .lot { min-height: 0; } .lot img, .lot.big img { max-width: 74%; max-height: 220px; } }
 .wall { display: flex; grid-template-rows: none; align-items: flex-start; scrollbar-width: none; padding-bottom: 6px; }
 .wall::-webkit-scrollbar { display: none; }
+/* Retours de Lucile, 29/12, vue téléphone : hero sur un seul écran (trophée à côté du titre), noms sous les portraits */
+@media (max-width: 860px) {
+  .hero { padding-top: calc(72px + env(safe-area-inset-top, 0px)); padding-bottom: 26px; }
+  .hg { grid-template-columns: minmax(0, 1fr) clamp(58px, 17vw, 76px); column-gap: 12px; row-gap: 0; align-items: center; }
+  .hg > div:first-child { display: contents; }
+  .hg .eb, .hg .btn.xl, .hg .heart, .hg .proof { grid-column: 1 / -1; }
+  .hg .h1 { grid-column: 1; grid-row: 2; font-size: clamp(22px, 6.3vw, 30px); line-height: 1.03; margin-top: 12px; }
+  .hero .tro { grid-column: 2; grid-row: 2; order: 0; width: 100%; height: auto; aspect-ratio: 490 / 1490; margin: 10px 0 0; align-self: center; }
+  .hero .tro::before { inset: -4% -30%; }
+  .hg .btn.xl { margin-top: 18px !important; }
+  .hg .proof { margin-top: 16px; }
+}
+@media (max-width: 820px) {
+  .who { aspect-ratio: auto; display: flex; flex-direction: column; }
+  .who img { height: auto; aspect-ratio: 4 / 5; }
+  .who div { position: static; background: none; padding: 11px 12px 13px; }
+  .who b { font-size: 17px; letter-spacing: -.03em; }
+  .who span { font-size: 12.5px; display: block; margin-top: 4px; line-height: 1.25; }
+  .who.soon { min-height: 150px; }
+}
+/* Retours de Lucile, 29/12 (2) : ligne des avatars sur une ligne, page téléphone allégée */
+.proof .pfs { display: none; }
+@media (max-width: 820px) {
+  .hg .proof { gap: 6px; margin-top: 14px; font-size: min(3.1vw, 13px); letter-spacing: -.01em; white-space: nowrap; max-width: none; line-height: 1.2; overflow: hidden; }
+  .hg .proof .pfl { display: none; } .hg .proof .pfs { display: inline; }
+  .hg .avs > img { width: 22px; height: 22px; min-width: 22px; border-width: 1.5px; } .hg .avs > img + img { margin-left: -7px; }
+  .hg .vf { width: 10px; height: 10px; margin-left: 1px; vertical-align: -1px; }
+  .hg .heart { font-size: 12px; margin-top: 12px; }
+  .btn.xl { text-wrap: balance; }
+  .perks { font-size: 15px; gap: 7px; margin-top: 18px; }
+  .get .card, .get .card:hover { padding: 13px 30px 13px 0; position: relative; cursor: pointer; }
+  .get .card b { display: block; font-size: 15.5px; line-height: 1.3; }
+  .get .card p { display: none; margin: 6px 0 0; font-size: 14.5px; }
+  .get .card.op p { display: block; }
+  .get .card::after { content: "+"; position: absolute; right: 2px; top: 11px; color: var(--acc); font-size: 22px; line-height: 1; font-weight: 400; }
+  .get .card.op::after { content: "–"; }
+  #programme .stick { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  #programme .stick .eb, #programme .stick .note { flex-basis: 100%; }
+  #programme .stick .big06 { font-size: 54px; line-height: 1; margin: 6px 0 0; }
+  #programme .stick p { margin: 0; }
+  #programme .stick .note { margin-top: 10px !important; max-width: none !important; }
+  .tl .row { cursor: pointer; padding-top: 13px; padding-bottom: 13px; }
+  .tl .row b { font-size: 16.5px; }
+  .tl .row > div { position: relative; padding-right: 26px; }
+  .tl .row > div::after { content: "+"; position: absolute; right: 2px; top: -2px; color: var(--acc); font-size: 20px; line-height: 1.2; }
+  .tl .row.op > div::after { content: "–"; }
+  .tl .row span { display: none; }
+  .tl .row.op span { display: block; }
+  .cats { gap: 8px; }
+  .cats .card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; padding: 14px 16px; }
+  .cats .card h3 { margin: 0; font-size: 19px; }
+  .cats .card p { grid-column: 2; margin: 4px 0 0; font-size: 14px; line-height: 1.35; }
+  .lots { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
+  .lot { padding: 18px 10px 0; border-radius: 18px; }
+  .lot.big { grid-column: 1 / -1; grid-row: auto; }
+  .lot b, .lot.big b { font-size: 22px; }
+  .lot span { font-size: 12.5px; margin-top: 6px; }
+  .lot img, .lot.big img { max-height: 96px; max-width: 80%; padding-top: 14px; padding-bottom: 16px; }
+  .lot.big img { max-height: 130px; }
+  .imp .rv > p:nth-of-type(1), .imp .rv > p:nth-of-type(2) { display: none; }
+  .imp .asso .at > p:nth-of-type(2) { display: none; }
+  .asso { grid-template-columns: minmax(0, 1fr); }
+  .ast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ast li { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; min-width: 0; }
+  .ast b { font-size: 22px; }
+  .ast span { font-size: 11.5px; line-height: 1.25; }
+  .aph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .aph figcaption { font-size: 10.5px; }
+  .fit li { font-size: 15px; line-height: 1.35; padding-top: 11px; padding-bottom: 11px; }
+  .tk { gap: 12px; }
+  .tk li { font-size: 14.5px; }
+  .wh p { font-size: 14px; }
+}
 .wbar { position: relative; width: min(240px, 46vw); height: 4px; margin: 20px auto 0; border-radius: 99px; background: rgba(var(--fgr),.14); cursor: pointer; }
 .wbar::before { content: ""; position: absolute; inset: -12px 0; }
 .wbar i { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; border-radius: 99px; background: var(--acc); }
@@ -415,7 +488,7 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
     <h1 class="d h1">Si tu ne devais faire qu'un seul événement e-commerce en 2027, <em>ce serait celui-ci.</em></h1>
     <a class="btn xl" href="#billets" style="margin-top:30px">Réserve maintenant. Économise 50 € <span>↗</span></a>
     <div class="heart">50 % des bénéfices reversés à une association</div>
-    <div class="proof"><div class="avs"><img src="img/av-alex.jpg" alt=""><img src="img/av-matteo.jpg" alt=""><img src="img/av-nico.jpg" alt=""></div><span><b>Alex Shane</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Matteo</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Nico</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg> et l'élite de l'e-commerce FR seront présents</span></div>
+    <div class="proof"><div class="avs"><img src="img/av-alex.jpg" alt=""><img src="img/av-matteo.jpg" alt=""><img src="img/av-nico.jpg" alt=""></div><span><b>Alex Shane</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Matteo</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Nico</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg><span class="pfl"> et l'élite de l'e-commerce FR seront présents</span><span class="pfs"> et l'élite FR</span></span></div>
   </div>
   <div class="tro" id="tro"><div class="trf"><img src="img/trophee-socle-m.png" alt="Le trophée des Ecom Awards"><i class="shine"></i></div></div>
 </div></header>
@@ -632,6 +705,7 @@ $$("[data-tk]").forEach(b => b.addEventListener("click", () => { const t = BW[b.
 
 // Avis : flèches et fenêtre « Lire la suite »
 { const wall = $("#wall"), by = d => wall.scrollBy({ left: d * Math.min(wall.clientWidth * .8, 830), behavior: reduce ? "auto" : "smooth" }); $("#wl").addEventListener("click", () => by(-1)); $("#wr").addEventListener("click", () => by(1));
+  $$(".get .card, #tl .row").forEach(e => e.addEventListener("click", () => e.classList.toggle("op")));
   const bar = $("#wbar"), th = bar.firstElementChild, sync = () => { const t = wall.scrollWidth || 1, w = Math.max(.12, wall.clientWidth / t), m = wall.scrollWidth - wall.clientWidth; th.style.width = w * 100 + "%"; th.style.left = (m > 0 ? wall.scrollLeft / m : 0) * (1 - w) * 100 + "%"; };
   wall.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   bar.addEventListener("click", e => { const r = bar.getBoundingClientRect(); wall.scrollTo({ left: (e.clientX - r.left) / r.width * (wall.scrollWidth - wall.clientWidth), behavior: reduce ? "auto" : "smooth" }); });
