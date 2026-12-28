@@ -250,7 +250,7 @@ body:not(.go) .title .ch, body:not(.go) .top, body:not(.go) .bot, body:not(.go) 
 .ps.on { background: linear-gradient(160deg, rgba(var(--ar),.28), rgba(var(--pan),.72) 70%); border-color: rgba(var(--ar),.55); }
 @media (max-width: 980px) { .prg { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .prg { grid-template-columns: 1fr; } }
 /* Nico recadré pour avoir la même taille de visage que Matteo */
-.who img.nz { transform: scale(1.14); transform-origin: 50% 66%; } .who:hover img.nz { transform: scale(1.2); }
+.who img { object-position: 50% 0; } 
 /* Décompte early bird */
 .ebc { justify-content: flex-start; margin: -4px 0 2px; gap: 16px; } .ebc b { font-size: 26px; color: var(--acc); }
 
@@ -330,6 +330,74 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 .gain .x { font-size: clamp(48px, 6vw, 88px); } .gain b { font-size: clamp(20px, 2vw, 28px); }
 .imp .big { font-size: clamp(72px, 11vw, 160px); }
 @media (max-width: 860px) { .tix { grid-template-columns: 1fr; } .hero .tro { order: 2; height: 250px; margin: 26px auto 0; } .h1 { font-size: clamp(28px, 7.6vw, 40px); max-width: none; } h2.d { font-size: clamp(25px, 6.6vw, 34px); } .price { margin: 20px 0 14px; } .proof { margin-top: 22px; } .get .card { padding: 20px; } }
+/* Retours du Loom de Matteo, 27/12 : titres sans gris (mot clé en italique maigre), étiquettes lisibles, listes à la ligne, coches vertes sur les billets */
+h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
+.h1 em, .band .d em, .l-cap .d em { font-style: normal; font-weight: inherit; color: var(--acc); }
+.eb { font-size: 13.5px; letter-spacing: .14em; }
+.vf { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-left: 3px; }
+.gift { width: .82em; height: .82em; vertical-align: -.07em; margin-right: .28em; stroke: var(--acc); }
+.perks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 9px; font-size: 16.5px; color: var(--fg); }
+.perks li::before { content: "✓"; color: var(--acc); font-weight: 700; margin-right: 10px; }
+.get { grid-template-columns: 1fr; gap: 0; max-width: 880px; }
+.get .card, .get .card:hover { padding: 18px 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; transform: none; }
+.get b { margin-bottom: 4px; } .get p { padding-left: 27px; font-size: 15.5px; }
+.fit { grid-template-columns: 1fr; max-width: 880px; }
+.tk li { padding-left: 26px; color: var(--fg); }
+.tk li::before { content: "✓"; left: 1px; top: 10px; width: auto; height: auto; border-radius: 0; background: none; color: #4fd08a; font-weight: 700; }
+.tk .heart { font-size: 12.5px; }
+
+/* Suite des retours du Loom, 28/12 : 3 catégories, textes des lots lisibles, vidéo et photo d'association prêtes */
+.cats { grid-template-columns: repeat(3, 1fr); } .cats h3 { font-size: clamp(22px, 2.2vw, 32px); }
+@media (max-width: 820px) { .cats { grid-template-columns: 1fr; } }
+.gain span { display: block; margin-top: 6px; font-size: 15.5px; color: var(--fg); }
+.gains + .note { font-size: 15.5px; color: var(--fg); line-height: 1.5; max-width: 62ch; }
+.vid iframe, .vid video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.who span { font-size: 14px; color: var(--fg); }
+.imp p { color: var(--fg); }
+.imp.duo .w { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 70px); align-items: center; text-align: left; } .imp.duo h2, .imp.duo p { margin-inline: 0; }
+.imp .side { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; } .asso { margin-top: clamp(44px, 6vw, 80px); display: grid; grid-template-columns: 1fr 1.15fr; text-align: left; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: rgba(12,9,7,.72); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.asso figure { margin: 0; position: relative; overflow: hidden; }
+.asso figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.asso figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 99px; background: rgba(8,6,4,.78); color: var(--fg); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
+.asso .ah { min-height: 100%; }
+.asso .ah img { position: absolute; inset: 0; }
+.asso .at { padding: clamp(24px, 3.4vw, 46px); }
+.asso h3 { font-family: var(--fd); font-weight: 600; font-size: clamp(27px, 3.1vw, 42px); letter-spacing: -.03em; line-height: 1.04; margin: 12px 0 0; max-width: 16ch; }
+.imp .asso p { margin: 14px 0 0; max-width: 56ch; font-size: 16px; line-height: 1.5; }
+.ast { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ast li { padding: 14px 14px 13px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,170,90,.06); }
+.ast b { display: block; font-family: var(--fd); font-weight: 600; font-size: clamp(30px, 3.3vw, 46px); letter-spacing: -.04em; line-height: 1; color: var(--acc); }
+.ast span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.3; color: var(--fg); }
+.aph { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.aph figure { aspect-ratio: 3 / 2; border-radius: 14px; border: 1px solid var(--line); }
+.imp .asso .cap { font-size: 12.5px; color: var(--dim); margin-top: 14px; }
+.asso .cap a { color: inherit; text-decoration: underline; }
+@media (max-width: 860px) { .asso { grid-template-columns: 1fr; } .asso .ah { min-height: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 480px) { .ast { grid-template-columns: 1fr; } .ast li { display: flex; align-items: baseline; gap: 10px; } .ast span { margin: 0; } .aph { grid-template-columns: 1fr; } }
+.imp .side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 820px) { .imp.duo .w { grid-template-columns: 1fr; } }
+/* Retours de Lucile, 29/12 : photos, lots, captures d'avis */
+.avs > img { flex: none; width: 46px; height: 46px; min-width: 46px; aspect-ratio: 1; object-position: 50% 50%; }
+@media (min-width: 821px) { .sp { grid-template-columns: repeat(3, 1fr); gap: 18px; } .who { aspect-ratio: 2 / 3; border-radius: 12px; } .who b { font-size: clamp(26px, 2.6vw, 38px); } .who span { font-size: 16px; } .who div { padding: 90px 26px 24px; } .who.soon div { padding: 0; } }
+.lots { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; margin-top: clamp(30px, 4vw, 50px); }
+.lot { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(30px, 3.6vw, 52px) 24px 0; border-radius: 28px; overflow: hidden; background: radial-gradient(90% 60% at 50% 108%, #2a2a2d 0%, #0c0c0d 62%, #000 100%); border: 1px solid rgba(255,255,255,.07); min-height: 320px; }
+.lot.big { grid-row: span 2; }
+.lot b { font-family: var(--fd); font-weight: 600; font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.04em; line-height: 1; color: #f5f5f7; }
+.lot.big b { font-size: clamp(38px, 4.6vw, 68px); }
+.lot span { margin-top: 10px; font-size: clamp(15.5px, 1.3vw, 19px); color: #a1a1a6; }
+.lot img { display: block; margin: auto auto 0; padding-top: 28px; width: auto; max-width: 62%; max-height: 240px; object-fit: contain; filter: drop-shadow(0 30px 34px rgba(0,0,0,.7)); transition: transform 1.2s var(--ease); padding-bottom: clamp(28px, 3.4vw, 46px); }
+.lot.big img { max-width: 86%; max-height: none; }
+.lot:hover img { transform: translateY(-6px) scale(1.02); }
+.lots + .note { font-size: 15.5px; color: var(--fg); line-height: 1.5; max-width: 62ch; }
+@media (max-width: 820px) { .lots { grid-template-columns: 1fr; grid-template-rows: none; } .lot.big { grid-row: auto; } .lot { min-height: 0; } .lot img, .lot.big img { max-width: 74%; max-height: 220px; } }
+.wall { display: flex; grid-template-rows: none; align-items: flex-start; scrollbar-width: none; padding-bottom: 6px; }
+.wall::-webkit-scrollbar { display: none; }
+.wbar { position: relative; width: min(240px, 46vw); height: 4px; margin: 20px auto 0; border-radius: 99px; background: rgba(var(--fgr),.14); cursor: pointer; }
+.wbar::before { content: ""; position: absolute; inset: -12px 0; }
+.wbar i { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; border-radius: 99px; background: var(--acc); }
+.wcol { flex: none; width: min(560px, 88vw); display: flex; flex-direction: column; gap: 14px; scroll-snap-align: start; }
+.shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; background: #1f1f1f; } .shot img { display: block; width: 100%; height: auto; }
+#rvd .zoom { overflow: auto; max-height: 76vh; border-radius: 10px; clear: both; } #rvd .zoom img { display: block; width: max(100%, 700px); max-width: none; height: auto; }
 </style>
 </head>
 <body>
@@ -338,44 +406,45 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 <div class="bar on" id="bar"><div class="w">
   <a class="logo" href="#top"><svg viewBox="44 44 77 69" aria-hidden="true"><path d="M45.92,55.83h15.31l16.9,23.54c8.38-11.07,16.75-22.14,25.13-33.22h15.74c-13.62,17.62-27.25,35.24-40.87,52.86-10.74-14.39-21.47-28.79-32.21-43.18Z"/><path d="M45.81,68.98c4.64,6.02,9.28,12.04,13.92,18.06v24.39h-13.92v-42.45Z"/><path d="M96.36,88.18c4.64-6.11,9.28-12.23,13.92-18.34v41.59h-13.92v-23.25Z"/></svg><span>Ecom Awards<small>BY MASTER</small></span></a>
   <div class="mid2"><span>Early bird <b>97 €</b> au lieu de 147 €</span><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>h</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div></div>
-  <a class="btn" href="#module-billets">Réserve ma place <span>↗</span></a>
+  <a class="btn" href="#billets">Réserve ma place <span>↗</span></a>
 </div></div>
 
 <header class="hero w" id="top"><div class="hg">
   <div>
     <div class="eb">Ecom Awards 2027 · Samedi 6 février</div>
     <h1 class="d h1">Si tu ne devais faire qu'un seul événement e-commerce en 2027, <em>ce serait celui-ci.</em></h1>
-    <div class="price"><s>147 €</s><b>97 €</b><span>Early bird</span></div>
-    <a class="btn xl" href="#module-billets">Réserve maintenant. Économise 50 € <span>↗</span></a>
+    <a class="btn xl" href="#billets" style="margin-top:30px">Réserve maintenant. Économise 50 € <span>↗</span></a>
     <div class="heart">50 % des bénéfices reversés à une association</div>
-    <div class="proof"><div class="avs"><img src="img/matteo.jpg" alt=""><img src="img/nico.jpg" alt=""><i>AS</i></div><span><b>Alex Shane, Matteo</b> et l'élite de l'e-commerce FR seront présents</span></div>
+    <div class="proof"><div class="avs"><img src="img/av-alex.jpg" alt=""><img src="img/av-matteo.jpg" alt=""><img src="img/av-nico.jpg" alt=""></div><span><b>Alex Shane</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Matteo</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg>, <b>Nico</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="vérifié"><path fill="#3b9bff" d="M12 1.6l2.5 1.9 3.1-.3 1.2 2.9 2.9 1.2-.3 3.1L23.300 12l-1.9 2.5.3 3.1-2.9 1.2-1.2 2.9-3.1-.3L12 23.300l-2.5-1.9-3.1.3-1.2-2.9-2.9-1.2.3-3.1L.7 12l1.900-2.500-.3-3.1 2.9-1.2 1.2-2.900 3.1.3z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7.600 12.300l3 3 5.800-6.200"/></svg> et l'élite de l'e-commerce FR seront présents</span></div>
   </div>
   <div class="tro" id="tro"><div class="trf"><img src="img/trophee-socle-m.png" alt="Le trophée des Ecom Awards"><i class="shine"></i></div></div>
 </div></header>
 
 <section id="video" class="rule"><div class="w">
-  <div class="rv"><div class="eb">Fais de 2027 ton année</div><h2 class="d">Un événement comme on aurait aimé <em>en avoir à nos débuts.</em></h2><p class="sub">Pourquoi nous avons créé les Ecom Awards et pourquoi nous voulons que tu en fasses partie.</p></div>
+  <div class="rv"><h2 class="d" style="max-width:26ch">Fais de 2027 <em>ton année.</em><br>Un événement comme on aurait aimé en avoir à nos débuts.</h2><p class="sub">Pourquoi nous avons créé les Ecom Awards et pourquoi nous voulons que tu en fasses partie.</p></div>
+  <!-- VIDÉO DE PRÉSENTATION : quand elle existe, remplacer le contenu de .vid par <iframe src="…" allow="autoplay; fullscreen" allowfullscreen></iframe> ou <video src="…" controls poster="img/duo.jpg"></video>. Le style est déjà prêt. -->
   <div class="vid rv"><img src="img/duo.jpg" alt="Nico et Matteo, fondateurs de MASTER" loading="lazy"><div><i>▶</i><span>Vidéo de présentation, bientôt ici</span></div></div>
 </div></section>
 
 <section id="intervenants" class="rule"><div class="w">
   <div class="rv"><div class="eb">Sur scène</div><h2 class="d">Ils seront là. <em>Et toi ?</em></h2></div>
   <div class="sp">
-    <div class="who rv"><img src="img/matteo.jpg" alt="Matteo Pellegrini" loading="lazy"><div><b>Matteo</b><span>Fondateur de MASTER</span></div></div>
-    <div class="who rv" style="--dl:.05s"><img class="nz" src="img/nico.jpg" alt="Nico NJ" loading="lazy"><div><b>Nico</b><span>Fondateur de MASTER</span></div></div>
-    <div class="who soon rv" style="--dl:.1s"><div><b>Alex Shane</b><span class="tg">Marque et sujet à venir</span></div></div>
-    <div class="who soon rv" style="--dl:.15s"><div><b>Kelly</b><span class="tg">Marque et sujet à venir</span></div></div>
-    <div class="who soon rv" style="--dl:.2s"><div><b>Martin</b><span class="tg">Marque et sujet à venir</span></div></div>
-    <div class="who soon rv" style="--dl:.25s"><div><b>Thomas</b><span class="tg">Marque et sujet à venir</span></div></div>
+    <div class="who rv"><img src="img/who-matteo.jpg" alt="Matteo Pellegrini" loading="lazy"><div><b>Matteo</b><span>Fondateur de MASTER</span></div></div>
+    <div class="who rv" style="--dl:.05s"><img src="img/who-nico.jpg" alt="Nico NJ" loading="lazy"><div><b>Nico</b><span>Fondateur de MASTER</span></div></div>
+    <div class="who rv" style="--dl:.1s"><img src="img/who-alex.jpg" alt="Alex Shane" loading="lazy"><div><b>Alex Shane</b><span>Sujet annoncé bientôt</span></div></div>
+    <div class="who rv" style="--dl:.15s"><img src="img/who-thomas.jpg" alt="Thomas Benson" loading="lazy"><div><b>Thomas Benson</b><span>Sujet annoncé bientôt</span></div></div>
+    <div class="who rv" style="--dl:.2s"><img src="img/who-martin.jpg" alt="Martin Leonard" loading="lazy"><div><b>Martin Leonard</b><span>Sujet annoncé bientôt</span></div></div>
+    <div class="who soon rv" style="--dl:.25s"><div><b>Kelly</b><span class="tg">Marque et sujet à venir</span></div></div>
   </div>
 </div></section>
 
 <section id="pourquoi" class="rule"><div class="w" style="padding-bottom:0">
-  <div class="rv"><div class="eb">Pourquoi cet événement</div><h2 class="d">Toute l'élite de l'e-commerce francophone. <em>Au même endroit. Le même jour.</em></h2>
+  <div class="rv"><div class="eb">Pourquoi cet événement</div><h2 class="d">Toute l'élite de l'e-commerce francophone. Au même endroit. <em>Le même jour.</em></h2>
   <p class="sub">Habituellement, nos masterminds à 7k€ réunissent un cercle restreint d'entrepreneurs.</p>
-  <p style="margin-top:14px;font-size:17px">Le 6 février, nous ouvrons les portes au plus grand nombre : des intervenants d'exception, un maximum de valeur et des rencontres uniques, le tout pour une belle cause.</p></div>
+  <p style="margin-top:14px;font-size:17px">Le 6 février, nous ouvrons les portes au plus grand nombre : des intervenants d'exception, un maximum de valeur et des rencontres uniques, le tout pour une belle cause.</p>
+  <ul class="perks"><li>5 masterclass, avec 15 min pour tes questions à chacune</li><li>La cérémonie des Ecom Awards</li><li>MacBook, Mac mini et AirPods Max à gagner</li><li>50 % des bénéfices reversés à une association</li></ul></div>
 </div>
-<div class="reel" id="reel"><div class="rw"><figure><img class="gr" src="img/ph/d-salle1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-174.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-speaker1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-91.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-20.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-209.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-227.jpg" alt="" loading="lazy"></figure></div><div class="rw"><figure><img class="gr" src="img/ph/n-311.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-salle2.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/w-mindset.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-418.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-20-1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-rire.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-228.jpg" alt="" loading="lazy"></figure></div></div>
+<div class="reel" id="reel"><div class="rw"><figure><img class="gr" src="img/ph/d-salle1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-174.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/d-speaker1.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-91.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-20.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-209.jpg" alt="" loading="lazy"></figure><figure><img class="gr" src="img/ph/n-227.jpg" alt="" loading="lazy"></figure></div></div>
 <div class="w" style="padding-top:0"><p class="cap">Mastermind MASTER, Dubaï, octobre 2026.</p></div></section>
 
 <section id="recois" class="rule"><div class="w">
@@ -391,7 +460,7 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
     <div class="card rv" style="--dl:.05s"><b>Le grand concours des Ecom Awards</b><p>Tente de remporter des MacBook, Mac mini, AirPods Max et de nombreux autres cadeaux.</p></div>
     <div class="card rv" style="--dl:.1s"><b>Des offres partenaires exclusives</b><p>Accède à des réductions et avantages négociés spécialement pour les participants des Ecom Awards.</p></div>
   </div>
-  <div class="cta rv"><a class="btn xl" href="#module-billets">Réserve maintenant. Économise 50 € <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+  <div class="cta rv"><a class="btn xl" href="#billets">Réserve maintenant. Économise 50 € <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
 </div></section>
 
 <section class="band" aria-label="La salle"><img class="gr2" src="img/ph/scene.jpg" alt="Un intervenant sur scène face à une salle pleine" loading="lazy"><div class="w"><div class="eb rv">Samedi 6 février 2027</div><div class="d rv">Une salle. <em>Mille <span style="white-space:nowrap">e-commerçants.</span></em></div></div></section>
@@ -401,38 +470,41 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
   <div class="tl" id="tl"><i></i>
     <div class="row"><time>01</time><div><b>Ouverture des portes</b><span>Tapis rouge, photocall, ton Ecom Playbook remis à l'entrée</span></div></div>
     <div class="row"><time>02</time><div><b>Matteo et Nico ouvrent la journée</b><span>Le programme, les tirages et les lots</span></div></div>
-    <div class="row"><time>03</time><div><b>Masterclass 1 et 2</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
-    <div class="row"><time>04</time><div><b>Pause et networking</b><span>30 min</span></div></div>
-    <div class="row"><time>05</time><div><b>Masterclass 3 et 4</b><span>45 min chacune, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
-    <div class="row"><time>06</time><div><b>Pause et networking</b><span>30 min</span></div></div>
-    <div class="row"><time>07</time><div><b>Masterclass 5</b><span>Avec Matteo</span></div><em>Tirage</em></div>
-    <div class="row"><time>08</time><div><b>L'association</b><span>Celle que ta place aide à financer</span></div></div>
-    <div class="row hi"><time>09</time><div><b>Cérémonie des Ecom Awards</b><span>Les films des finalistes, le vote de la salle, les trophées</span></div></div>
-    <div class="row hi"><time>10</time><div><b>Le grand tirage</b><span>Le MacBook et les lots des partenaires</span></div></div>
-    <div class="row"><time>11</time><div><b>Ecom Deals et Quick Win</b><span>Les offres des partenaires, puis des astuces publiées nulle part ailleurs</span></div></div>
-    <div class="row"><time>12</time><div><b>Cocktail, photos, interviews</b><span>Ouvert à tous</span></div></div>
-    <div class="row"><time>13</time><div><b>Cocktail dînatoire VIP</b><span>Réservé aux billets VIP</span></div><em>Billets VIP</em></div>
+    <div class="row"><time>03</time><div><b>Masterclass 1</b><span>Sujet annoncé bientôt · 45 min, dont 15 min pour tes questions</span></div></div>
+    <div class="row"><time>04</time><div><b>Masterclass 2</b><span>Sujet annoncé bientôt · 45 min, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>05</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>06</time><div><b>Masterclass 3</b><span>Sujet annoncé bientôt · 45 min, dont 15 min pour tes questions</span></div></div>
+    <div class="row"><time>07</time><div><b>Masterclass 4</b><span>Sujet annoncé bientôt · 45 min, dont 15 min pour tes questions</span></div><em>Tirage</em></div>
+    <div class="row"><time>08</time><div><b>Pause et networking</b><span>30 min</span></div></div>
+    <div class="row"><time>09</time><div><b>Masterclass 5</b><span>Avec Matteo</span></div><em>Tirage</em></div>
+    <div class="row"><time>10</time><div><b>L'association</b><span>Celle que ta place aide à financer</span></div></div>
+    <div class="row hi"><time>11</time><div><b>Cérémonie des Ecom Awards</b><span>Les films des finalistes, le vote de la salle, les trophées</span></div></div>
+    <div class="row hi"><time>12</time><div><b>Le grand tirage</b><span>Le MacBook et les lots des partenaires</span></div></div>
+    <div class="row"><time>13</time><div><b>Ecom Deals et Quick Win</b><span>Les offres des partenaires, puis des astuces publiées nulle part ailleurs</span></div></div>
+    <div class="row"><time>14</time><div><b>Cocktail, photos, interviews</b><span>Ouvert à tous</span></div></div>
+    <div class="row"><time>15</time><div><b>Cocktail dînatoire VIP</b><span>Réservé aux billets VIP</span></div><em>Billets VIP</em></div>
   </div>
 </div></div></section>
 
 <section id="awards" class="rule"><div class="w">
-  <div class="rv"><div class="eb">Ecom Awards et grand concours</div><h2 class="d">Les Oscars de l'e-commerce. <em>Et c'est la salle qui vote.</em></h2></div>
+  <div class="rv"><div class="eb">Ecom Awards et grand concours</div><h2 class="d">Les Oscars de l'e-commerce. Et c'est <em>la salle</em> qui vote.</h2></div>
   <div class="cats" style="margin-top:clamp(30px,4vw,50px);max-width:none">
     <div class="card rv"><div class="n">01</div><h3 class="d">E-commerçant <em>de l'année</em></h3><p>La boutique qui a le plus marqué son marché cette année.</p></div>
     <div class="card rv" style="--dl:.08s"><div class="n">02</div><h3 class="d">Plus belle <em>ascension</em></h3><p>Celle ou celui qui est parti de loin et qu'on n'attendait pas là.</p></div>
+    <div class="card rv" style="--dl:.16s"><div class="n">03</div><h3 class="d">Plus belle <em>brand</em></h3><p>La marque qu'on reconnaît tout de suite, du produit jusqu'au colis.</p></div>
   </div>
-  <div class="rv" style="margin-top:clamp(50px,7vw,90px)"><div class="eb">À gagner dans la salle</div><h2 class="d">Tout au long <em>de la journée.</em></h2></div>
-  <style>.gain .pic{height:clamp(120px,15vw,180px);display:flex;align-items:center;justify-content:center;margin-bottom:6px}.gain .pic img{max-width:80%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}</style>
-  <div class="gains">
-    <div class="card gain rv"><div class="pic"><img src="img/lots/macbook.webp" alt="MacBook" loading="lazy"></div><b>MacBook</b><span>Le grand tirage</span></div>
-    <div class="card gain rv" style="--dl:.06s"><div class="pic"><img src="img/lots/mac-mini.webp" alt="Mac mini" loading="lazy"></div><b>Mac mini</b><span>Un tirage après chaque pause</span></div>
-    <div class="card gain rv" style="--dl:.12s"><div class="pic"><img src="img/lots/airpods-max.webp" alt="AirPods Max" loading="lazy"></div><b>AirPods Max</b><span>Un tirage entre les masterclass</span></div>
+  <div class="rv" style="margin-top:clamp(50px,7vw,90px)"><h2 class="d"><svg class="gift" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 8.500h17v4h-17zM5 12.500V21h14v-8.500M12 8.500V21M12 8.500C10.500 5 8.500 3.500 7.200 4.300c-1.500 1 .3 4.200 4.800 4.200zM12 8.500c1.500-3.500 3.500-5 4.800-4.200 1.500 1-.3 4.200-4.800 4.200z"/></svg>À gagner <em>tout au long de la journée.</em></h2></div>
+  <div class="lots">
+    <div class="lot big rv"><b>MacBook</b><span>Le grand tirage</span><img src="img/lots/macbook.webp" alt="MacBook" loading="lazy"></div>
+    <div class="lot rv" style="--dl:.06s"><b>Mac mini</b><span>Un tirage après chaque pause</span><img src="img/lots/mac-mini.webp" alt="Mac mini" loading="lazy"></div>
+    <div class="lot rv" style="--dl:.12s"><b>AirPods Max</b><span>Un tirage entre les masterclass</span><img src="img/lots/airpods-max.webp" alt="AirPods Max" loading="lazy"></div>
   </div>
-  <p class="note" style="margin-top:18px">Et de nombreux autres cadeaux offerts par les partenaires. Tirages sans obligation d'achat, règlement en bas de page.</p>
+  <p class="note" style="margin-top:18px">Et d'autres cadeaux mystères offerts par les partenaires. Tirages sans obligation d'achat, règlement en bas de page.</p>
 </div></section>
 
 <section id="impact" class="rule imp"><div class="w">
-  <div class="rv"><div class="eb">L'impact</div><h2 class="d">Une journée pour ton avenir. <em>Un impact pour le leur.</em></h2>
+  <!-- PHOTO DE L'ASSOCIATION : ajouter la classe "duo" à la section et, juste après ce commentaire, <figure class="side"><img src="(photo dans le dossier img)" alt="…"></figure>. La photo se place à côté du texte. -->
+  <div class="rv"><div class="eb">L'impact</div><h2 class="d">Une journée pour ton avenir. Un impact pour <em>le leur.</em></h2>
   <p>En participant aux Ecom Awards, tu ne fais pas uniquement un investissement dans ton avenir.</p>
   <p>Tu contribues également à offrir un avenir meilleur à des personnes qui en ont besoin.</p>
   <div class="big">50 %</div><p>des bénéfices de l'événement seront reversés à une association afin de contribuer à donner un accès durable à l'eau potable.</p>
@@ -457,51 +529,32 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
 
 <section id="avis" class="rule"><div class="w" style="padding-bottom:28px">
   <div class="rv"><div class="eb">Ce que disent les membres</div><h2 class="d">41 avis. <em>Cinq étoiles.</em></h2></div>
-  <div class="wh rv"><p>Publiés sur Skool et sur Trustpilot, repris mot pour mot. Fais défiler.</p><div class="wnav"><button type="button" id="wl" aria-label="Avis précédents">←</button><button type="button" id="wr" aria-label="Avis suivants">→</button></div></div>
+  <div class="wh rv"><p>Les captures des avis publiés sur Skool et sur Trustpilot. Fais défiler, et touche un avis pour l'agrandir.</p><div class="wnav"><button type="button" id="wl" aria-label="Avis précédents">←</button><button type="button" id="wr" aria-label="Avis suivants">→</button></div></div>
 </div>
 <div class="wall" id="wall" tabindex="0" role="region" aria-label="Avis de membres, à faire défiler horizontalement">
-<article class="rv2"><header><i>MA</i><div><b>Manuel allée</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">C&#x27;est plus qu&#x27;une formation, c&#x27;est une communauté qui a littéralement changé notre vie. Entre les personnes qu&#x27;on y rencontre, la formation en elle-même, le contenu, toute la value qui est à l&#x27;intérieur, c&#x27;est juste impressionnant !! Littéralement un virage à 180° pour nous. Et aujourd&#x27;hui, à nos yeux, c&#x27;est la meilleure communauté sur le marché francophone, et de loin, que ce soit en termes de qualité humaine ou de value.</p><footer><span>Sept. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AN</i><div><b>Alfredo Nogueira</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Je pourrais essayer de vous expliquer à quel point la Master family est incroyable, mais vous n&#x27;allez pas me croire tant que vous n&#x27;êtes pas dedans. C&#x27;est une vraie famille et personnellement ce groupe a changé ma vie. Merci Merci Merci !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AN</i><div><b>Anthony N</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>La formation qui fait vraiment la différence</h3><p class="tx">Le programme MASTER est de loin le meilleur écosystème que j’ai rejoint. La formation de Nicolas et Mattéo est claire, efficace, et m’a permis d’atteindre mes premiers gros résultats. Les lives hebdos débloquent vite les blocages, et la communauté est top pour l’entraide. Merci à vous et à toute l’équipe pour ce que vous faites 👌</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>TB</i><div><b>Thibault B</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur commu e-com fr de loin, j&#x27;ai pu chiffré grâce au contenu des modules en seulement quelques mois !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>O</i><div><b>Oliver</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Un accompagnement humain que je n&#x27;avais jamais connu</h3><p class="tx">J&#x27;ai 64 ans, j&#x27;ai dirigé plusieurs entreprises jusqu&#x27;à 187 salariés et j&#x27;ai déjà suivi une autre formation e-commerce, qui n&#x27;avait rien donné. Avec MASTER, la différence se voit tout de suite : on ne nous laisse pas seuls avec des vidéos. L&#x27;équipe suit réellement la progression de chaque membre et nous contacte pour faire le point. Les lives sont une mine d&#x27;or de quick wins applicables immédiatement. Les recherches et études de produits partagées chaque semaine font gagner un temps énorme. Matteo et Nico sont transparents, honnêtes, respectueux et montrent ce qui fonctionne vraiment aujourd&#x27;hui. Après un premier projet bloqué par des contraintes extérieures, MASTER m&#x27;a donné la méthode pour rebondir vite : nouvelle boutique multi-produits, offres, créatives et rigueur dans l&#x27;organisation. La communauté donne envie de se dépasser, et je suis fier de participer à cet élan français de l&#x27;e-commerce. Je recommande sans hésiter.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>NG</i><div><b>Nicolas Goffin</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Merci pour la bienveillance de la communauté 🙏 Merci à Nico et Matteo pour toute la valeur partagée à l’intérieur du Skool, et aussi pour tout ce qui est partagé gratuitement sur la chaîne YouTube. Gratitude x1000. C’est clairement la communauté n°1 sur le marché français. Hâte de vous rejoindre en live au prochain Mastermind mais avant ça, on bosse. Mes résultats, c’est juste une question de temps, parce que j’ai tout ce qu’il faut ici pour y arriver. Merci Master à toute votre équipe.</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>CL</i><div><b>Clément LE JEUNE</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Franchement vous trouverez jamais autant de value condensée pour un prix comme celui-ci ! Tu cherches à faire du réseau, à faire ton premier 1K/day, passer ta marque de 100K à 1M par mois, ... TU trouveras vraiment tout.</p><footer><span>Mars 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>ME</i><div><b>Mathieu Ecom</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Tout simplement la meilleure communauté ecom, tout y est, les process sont régulièrement mis à jour, les live sont ultra valuable, toujours une réponse à nos questions, bref un écosystème idéal pour chiffrer !</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>DD</i><div><b>Dorian Dal-zotto</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Après avoir participé au Mastermind MASTER ainsi que énormément de live et regarder beaucoup de contenu de cet écosystème, je peux vous assurer que c’est le meilleur endroit pour apprendre le ecom et côtoyer des personnes que vous ne pensez même pas côtoyer dans la réalité. Vous avez des personnes bienveillante et inspirante à portée de main à chaque instant. C’est formidable.</p><footer><span>Sept. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AS</i><div><b>Adrien Sg</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Merci pour cette communauté e-commerce ultra active ! Il y a toujours de très bonnes infos, les dernières tendances e-commerce et IA, mais surtout une vraie volonté de nous aider à progresser et à faire exploser nos résultats.</p><footer><span>Sept. 2026 · membre depuis 17 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>C</i><div><b>Céline</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Si tu veux vivre du Ecom c’est là que tu dois aller</h3><p class="tx">Master c’est le groupe dans lequel il faut être si on veut vraiment vivre du ecommerce. Ici, pas de flou ou de fausses promesses. Juste des process à appliquer.  Et avec de la persévérance et de la détermination impossible de pas y arriver. Faut juste rien lâcher et continuer jusqu’au jour où ça prend. Je n’aurai jamais atteint ces résultats sans ce Skool. Merci à toute l’équipe de Master !!</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>DM</i><div><b>Daouda Magassa</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une communauté sans pareil, des informations d’une qualité que je n’avais encore jamais vue et une bienveillance incroyable. Franchement, je n’ai jamais vu ça ailleurs. !❤️</p><footer><span>Sept. 2026 · membre pendant 11 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>EN</i><div><b>Emilien Nebout ROPIOT</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">De loin la meilleure formation et le meilleur contenu e-commerce francophone et européen. Une formation extrêmement complète, adaptée à tous les niveaux, que ce soit de 0 à 10K/day, de 10 à 30K/day ou même à 100K/day et plus. Le contenu est d’une qualité exceptionnelle, basé uniquement sur de la data concrète, actuelle et pertinente, et non sur de simples théories. Les stratégies et méthodes sont constamment mises à jour, améliorées et adaptées aux évolutions du marché. Tout est extrêmement précis, approfondi et directement applicable. On sent que chaque contenu a été pensé pour apporter un maximum de valeur et donner aux membres toutes les clés pour réussir, avec des méthodes éprouvées et fondées sur des résultats réels. Une véritable mine d’or pour n’importe quel e-commerçant, quel que soit son niveau.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>RH</i><div><b>Roman Huttin</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Vraiment une commu de fou qui se tire vers le haut et qui voit grand. Tout le temps mis à jour avec les dernières stratégies ecom 📈</p><footer><span>Sept. 2026 · membre depuis 12 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>IQ</i><div><b>Iman Qnidil</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Un groupe e-commerce incontournable à tous les niveaux !</h3><p class="tx">Que vous soyez débutant ou déjà avancé, le groupe Skool Ecom Master de Nico et Mattéo est une mine d’or. Les explications sont claires, les stratégies partagées sont concrètes, testées, et applicables rapidement. On sent qu’ils maîtrisent leur sujet, et surtout qu’ils veulent vraiment faire progresser la communauté. L’ambiance est bienveillante, les retours sont rapides, et chaque session te pousse à passer à l’action. Si tu veux sérieusement faire décoller ton business ecom, c’est l’endroit idéal.</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>JM</i><div><b>Jean Maurel</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Super comme qui aide vraiment, ce n’est pas du blabla mais du concret. De loin la meilleure skool pour l’ecom</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>HM</i><div><b>Hamza Mabc</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Tout a commencé avec le podcast Master en décembre, où j&#x27;ai commencé à découvrir les différents épisodes et la quantité de valeur partagée à chaque session, jusqu&#x27;à la Skool Master où toutes les meilleures stratégies adaptées à chaque niveau ont été regroupées. À l’intérieur, on s’entraide, on s’encourage mutuellement. Matteo et Nico sont toujours prêts à partager les dernières nouveautés du marché, sans oublier le live du samedi pour répondre à toutes les questions et échanger de la valeur en direct avec eux. Je trouve que c’est vraiment une excellente communauté et un environnement où l’on peut s’entourer de personnes partageant les mêmes objectifs, tout en étant constamment inspiré à donner le meilleur de soi-même. Merci pour toute la valeur partagée !</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AG</i><div><b>Axel Gusto</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une communauté riche en value, en bons conseils et en bienveillance. Tout est réuni pour progresser et chiffrer fort 🔥</p><footer><span>Sept. 2026 · membre depuis 5 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>MH</i><div><b>Mael Hermelo</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>TOP 🥇</h3><p class="tx">LA Meilleure communauté francophone et le contenu est au top constamment à jour ! Je recommande</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>MR</i><div><b>Melissa Ramon-Moussa</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Une super commu, beaucoup d’entraide, de partage et de motivation. Ça pousse à avancer et à se dépasser. Et il y a énormément de valeur dans le contenu et les lives ! Merci !</p><footer><span>Sept. 2026 · membre depuis 24 jours</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AA</i><div><b>Anissa Agoujim</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>++++</h3><p class="tx">Meilleur eco systeme de E-com au monde le seul regret c&#x27;est ne pas les avoir connu +tôt. Tout ce qu&#x27;un entrepreneur en ecom a besoin est dans le master, toujours en mouvement, toujours des nouveautes, des mises à jour regulieres une vrai mines d&#x27;or pour apprendre 🙏🙌</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AS</i><div><b>Audrey Slama</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Excellent commu ! entraide entre les membres, values de fou sur les vidéos, lives etc !</p><footer><span>Sept. 2026 · membre depuis 6 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>A</i><div><b>Axel</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Il y a du contenu adapté à absolument tous les niveaux, ainsi que des tips et de la value, et c’est top. Peu importe son niveau, c’est toujours important de pouvoir repasser sur les bases. La commu m’a aussi fait sauter pas mal de croyances limitantes. Tu vois passer des trucs que tu n’aurais jamais osé tenter, alors que pour ceux qui les postent, c’est juste un mardi comme un autre. Un truc plus niche, mais sacrément appréciable : le support. À la moindre question, il y a toujours quelqu’un pour t’aider, et vite. C’est rare ! Point bonus : on peut papoter entre passionnés d’e-com. Merci à toute l’équipe</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>TS</i><div><b>Taoufik Saya</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Excellente communauté, très content de faire partie de la commu depuis + d’un an 🥰🙏</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>HA</i><div><b>Houssam Arfaoui</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Meilleure communauté Ecom francophone et je ne suis pas ouvert au débat. La qualité de la formation est incroyable. Tout est constamment mis à jour. Rien à dire.</p><footer><span>Nov. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>SM</i><div><b>Satenig Mungan</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Tout ce dont nous avons besoin pour apprendre, se former, et gagner de À à Z</p><footer><span>Sept. 2026 · membre depuis 18 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>LP</i><div><b>Le Petit Sava</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Incroyable et support au top.</h3><p class="tx">Incroyable, cours très complet et support au top. Je recommande vivement. Le prix est aussi très avantageux, ce qui montre que ce n’est pas une arnaque. Comparé à un cours à 3 000 €, le fait que ce soit mensuel les oblige à maintenir une bonne qualité, sinon les gens arrêtent. C’est justement ce qui prouve la qualité du cours.</p><footer><span>Oct. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>LG</i><div><b>Leonardo Guzzo</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur écosystème Ecom, avec une communauté incroyable et bienveillante !</p><footer><span>Août 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>NF</i><div><b>Nicolas Falaschi</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Une formation pépite / énormément de valeur! 🔥</h3><p class="tx">Une formation vraiment vraiment complète ! Les coachs expliquent de manière simple ! Avec leurs mots, ce qui me facilite la tâche! Pas de chipotage ! Mais par dessus tout, c’est la réactivité à la fois des coachs ! Mais aussi du support, en l’espace de 1 à 2h maximum, ils prennent le temps de me répondre et tout cela en détails ! 🔥 Les modules sont vraiment bien expliqué ! Très très clair en y allant droit au but ! Ils sont là, vraiment empathique, sans te juger et trouve LES MOTS pour te rassurer ! Et franchement, pour le prix, le nombre de vidéo et de contenu est juste colossal ! Ayant de l’expérience dans le domaine des formations depuis plus de 3 ans, j’en apprend encore des choses dans cette formation ! Ce qui change par dessus tout, c’est la valeur du programme mais aussi des personnes à l’intérieur! Tous mes blocages mentaux, mes doutes, mes peurs ont été enlevé petit à petit grâce a cet environnement ! MERCI BEAUCOUP E COM MASTER ! Vous ne le regretterez vraiment pas !!! Foncez ! //</p><footer><span>Oct. 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>DE</i><div><b>Dorian EcomX</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur écosystème ecom, il y a aucun doute la dessus. Valeur infini ♾️</p><footer><span>Sept. 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>SS</i><div><b>Stéphane Seulement</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Formation incroyable</h3><p class="tx">Super formation ! 🔥 Les modules sont à jour, tout est expliqué de A à Z et c’est accessible à tous les niveaux, que tu sois débutant ou déjà expert en e-commerce. J’ai déjà pris d’autres accompagnements qui m’ont appris beaucoup de choses, mais il manquait toujours des éléments que je devais aller chercher moi-même. Avec le Master d’Ecom de Matteo, Nico et leur équipe, tout est là. On est constamment au courant des nouveautés, des améliorations et de l’actualité e-commerce. Et surtout, la communauté est incroyable : active, présente et toujours prête à aider. Niveau qualité/prix, c’est vraiment difficile de faire mieux. Déjà que leurs vidéos YouTube, c’est banger sur banger… je vous laisse imaginer le Skool 😂 Si je devais repartir de zéro, j’aurais commencé directement avec cette formation. Et gros point positif : les fondateurs sont eux-mêmes des e-commerçants avec des marques qui tournent encore aujourd’hui. Ils sont réellement sur le terrain et à jour, contrairement à certains qui accompagnent alors qu’ils ne font même plus d’e-commerce. Si vous hésitez encore, foncez. 🚀</p><footer><span>Août 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AB</i><div><b>Aidan Brd</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleur skool ecom fr si vous voulez tout exploser !</p><footer><span>Sept. 2026 · membre depuis 14 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>CT</i><div><b>Cousin thomas</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">Meilleure communauté e-commerce en France de TRÈS loin si ce n&#x27;est même la meilleure communauté au monde ! Valeur incroyable, les lives, les ressources, les contacts juste insane...</p><footer><span>Juin 2026</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>SB</i><div><b>Sylvain B</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Rapport qualité prix imbattable ! Meilleur commu</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>VV</i><div><b>Victor V</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>Les meilleures ressources en Ecom</h3><p class="tx">Des modules bien organisés, des lives hebdomadaires pour avoir des feedbacks et poser ses questions et énormément de valeur délivrée par ceux qui chiffrent réellement en Ecom, tout ça pour un prix dérisoire. Que demander de plus ?</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>YH</i><div><b>Youssef Hammouma</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Le meilleur eco-système francophone e-commerce</p><footer><span>Août 2026 · membre depuis 17 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>DC</i><div><b>Diogo coutinho</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><p class="tx">The place to be en ecom Communauté avec des vrais MASTERS Je peux que conseiller, depuis plusieurs années que je suis Matheo et Nico sur YouTube c’était pour moi la suite logique d’intégrer la communauté</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>MB</i><div><b>Maxime Bd</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleure communauté ! La value est énorme 🔥</p><footer><span>Sept. 2026 · membre depuis 6 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>AH</i><div><b>Anis Hassar</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Trustpilot</em></header><h3>C&#x27;est fous</h3><p class="tx">Une communauté bienveillante, avec un staff vraiment engagé à améliorer l’expérience utilisateur et à apporter un maximum de valeur. Lors des lives, ils prennent le temps de répondre en profondeur aux questions, et n’hésitent pas à partager leur contact pour aider individuellement ceux qui en ont besoin. BIG VALUE</p><footer><span>Juin 2025</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>DC</i><div><b>Diogo Coutinho</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">Meilleure communauté Ecom worldwide</p><footer><span>Août 2026 · membre depuis 19 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
-<article class="rv2"><header><i>MV</i><div><b>Mergim Vrella</b><span class="st" aria-label="5 étoiles sur 5">★★★★★</span></div><em>Skool</em></header><p class="tx">value is worth 5-10x the price</p><footer><span>Sept. 2026 · membre depuis 4 mois</span><button type="button" class="more" hidden>Lire la suite</button></footer></article>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-manuel.webp" width="1100" height="656" alt="Avis de Manuel allée sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-alfredo.webp" width="1100" height="258" alt="Avis de Alfredo Nogueira sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-anthony.webp" width="1100" height="640" alt="Avis de Anthony N sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-thibault.webp" width="1100" height="221" alt="Avis de Thibault B sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-oliver.webp" width="980" height="1040" alt="Avis de Oliver sur Trustpilot" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/sk-goffin.webp" width="1100" height="381" alt="Avis de Nicolas Goffin sur Skool" loading="lazy"></figure><figure class="shot"><img src="img/avis/tp-clement.webp" width="1100" height="536" alt="Avis de Clément LE JEUNE sur Trustpilot" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/sk-mathieu.webp" width="1100" height="258" alt="Avis de Mathieu Ecom sur Skool" loading="lazy"></figure><figure class="shot"><img src="img/avis/tp-dorian.webp" width="1100" height="640" alt="Avis de Dorian Dal-zotto sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-adrien.webp" width="1100" height="261" alt="Avis de Adrien Sg sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-celine.webp" width="1100" height="656" alt="Avis de Céline sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-daouda.webp" width="1100" height="219" alt="Avis de Daouda Magassa sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-emilien.webp" width="1064" height="1136" alt="Avis de Emilien Nebout ROPIOT sur Trustpilot" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/sk-roman.webp" width="1100" height="219" alt="Avis de Roman Huttin sur Skool" loading="lazy"></figure><figure class="shot"><img src="img/avis/tp-iman.webp" width="1100" height="717" alt="Avis de Iman Qnidil sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-jean.webp" width="1100" height="221" alt="Avis de Jean Maurel sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-hamza.webp" width="1100" height="831" alt="Avis de Hamza Mabc sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-axel.webp" width="1100" height="219" alt="Avis de Axel Gusto sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-mael.webp" width="1100" height="572" alt="Avis de Mael Hermelo sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-melissa.webp" width="1100" height="297" alt="Avis de Melissa Ramon-Moussa sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-anissa.webp" width="1100" height="672" alt="Avis de Anissa Agoujim sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-audrey.webp" width="1100" height="179" alt="Avis de Audrey Slama sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-axel.webp" width="1100" height="930" alt="Avis de Axel sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-taoufik.webp" width="1100" height="218" alt="Avis de Taoufik Saya sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-houssam.webp" width="1100" height="534" alt="Avis de Houssam Arfaoui sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-satenig.webp" width="1100" height="218" alt="Avis de Satenig Mungan sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-sava.webp" width="1100" height="622" alt="Avis de Le Petit Sava sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-leonardo.webp" width="1100" height="218" alt="Avis de Leonardo Guzzo sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-falaschi.webp" width="1100" height="1059" alt="Avis de Nicolas Falaschi sur Trustpilot" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/sk-dorian.webp" width="1100" height="188" alt="Avis de Dorian EcomX sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-stephane.webp" width="1008" height="1181" alt="Avis de Stéphane Seulement sur Trustpilot" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/sk-aidan.webp" width="1100" height="218" alt="Avis de Aidan Brd sur Skool" loading="lazy"></figure><figure class="shot"><img src="img/avis/tp-thomas.webp" width="1100" height="499" alt="Avis de Cousin thomas sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-sylvain.webp" width="1100" height="188" alt="Avis de Sylvain B sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-victor.webp" width="1100" height="602" alt="Avis de Victor V sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-youssef.webp" width="1100" height="218" alt="Avis de Youssef Hammouma sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-diogo.webp" width="1100" height="602" alt="Avis de Diogo coutinho sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-maxime.webp" width="1100" height="218" alt="Avis de Maxime Bd sur Skool" loading="lazy"></figure></div>
+<div class="wcol"><figure class="shot"><img src="img/avis/tp-anis.webp" width="1100" height="640" alt="Avis de Anis Hassar sur Trustpilot" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-diogo.webp" width="1100" height="218" alt="Avis de Diogo Coutinho sur Skool" loading="lazy"></figure><figure class="shot"><img src="img/avis/sk-mergim.webp" width="1100" height="218" alt="Avis de Mergim Vrella sur Skool" loading="lazy"></figure></div>
 </div>
+<div class="wbar" id="wbar" aria-hidden="true"><i></i></div>
 <div class="w" style="padding-block:0 clamp(70px, 10vw, 150px)"><p class="cap">Skool : 5,0 sur 5, sur 26 avis.</p></div>
 <dialog id="rvd"><form method="dialog"><button class="x" aria-label="Fermer">×</button></form><div id="rvc"></div></dialog>
 </section>
@@ -511,17 +564,10 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
   <div class="rv" style="text-align:center"><div class="eb">Ta place</div><h2 class="d" style="margin-inline:auto">Réserve maintenant. <em>Économise 50 €.</em></h2></div>
   <div class="tix" style="margin-top:clamp(30px,4vw,50px)">
     <div class="card tk main rv"><div><div class="eb">Early bird</div><div class="ebs ebl"></div><h3>Billet journée</h3></div><div class="pr"><s>147 €</s>97 €</div><div class="cd ebc" aria-label="Temps restant pour l'early bird"><div><b data-e="j">0</b><small>jours</small></div><div><b data-e="h">0</b><small>heures</small></div><div><b data-e="m">0</b><small>min</small></div><div><b data-e="s">0</b><small>sec</small></div></div><ul><li>Les 5 masterclass et les questions-réponses</li><li>The Ecom Playbook 2027</li><li>La cérémonie des Ecom Awards</li><li>Les tirages : MacBook, Mac mini, AirPods Max</li><li>Les offres partenaires et le cadeau mystère</li></ul><div><button class="btn xl" type="button" data-tk="Early bird">Réserve maintenant. Économise 50 € <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
-    <div class="card tk rv" style="--dl:.08s"><div><div class="eb">Places devant</div><h3>Premium</h3></div><div class="pr">229 €</div><ul><li>Tout le billet journée</li><li>Une place devant, près de la scène</li></ul><div><button class="btn w1" type="button" data-tk="Premium">Réserve ma place devant <span>↗</span></button></div></div>
-    <div class="card tk vip rv" style="--dl:.16s"><div><div class="eb">60 places</div><h3>VIP</h3></div><div class="pr">697 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Cocktail dînatoire</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button></div></div>
+    <div class="card tk rv" style="--dl:.08s"><div><div class="eb">Tarif standard</div><h3>Billet journée</h3></div><div class="pr">147 €</div><ul><li>Le même billet journée</li><li>Le tarif une fois l'early bird terminé</li></ul><div><button class="btn w1" type="button" data-tk="Standard">Réserve ma place <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
+    <div class="card tk vip rv" style="--dl:.16s"><div><div class="eb">60 places</div><h3>VIP</h3></div><div class="pr">597 €</div><ul><li>Tout le billet journée</li><li>Rangées réservées devant la scène</li><li>Cocktail dînatoire le soir, avec les intervenants et les VIP</li></ul><div><button class="btn w1" type="button" data-tk="VIP">Réserve ma place VIP <span>↗</span></button><div class="heart">50 % des bénéfices reversés à une association</div></div></div>
   </div>
-  <div id="module-billets" style="margin-top:clamp(26px,4vw,44px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;scroll-margin-top:84px">
-<div class="yurplan-widget-container" style="padding: 16px;">
-    <iframe src="https://billetterie.yurplan.com/events/Ecom-Awards-2027/215376/tickets/widget?widget=dGlja2V0aW5nV2lkZ2V0WXBfMjEzMzQ3XzIxOTM5NA%3D%3D&amp;from=widget_219394&amp;wversion=1&amp;culture=fr" width="100%" height="100%" scrolling="auto" frameborder="0" class="yurplan-widget" id="yurplan-widget-219394" data-id="219394" title="Billetterie des Ecom Awards 2027" style="display:block;min-height:640px"></iframe>
-    <a href="https://yurplan.com/billetterie-en-ligne?utm_source=produit_yurplan&amp;utm_medium=widget&amp;utm_campaign=lien-billetterie" target="_blank" rel="noopener" class="yurplan-widget-link-219394">Logiciel de gestion d'événements</a>
-</div>
-<script type="text/javascript" src="https://assets.yurplan.com/yurplan-v1/dist/widget.js"></script>
-  </div>
-  <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Le billet journée est à 97 € en early bird et à 147 € en tarif standard. Il passe à 197 € à partir du 23 janvier. Transport et hébergement à ta charge.</p>
+  <p class="note" style="margin:22px auto 0;text-align:center">Billets nominatifs, envoyés par email. Le billet journée est à 97 € en early bird et à 147 € en tarif standard. Transport et hébergement à ta charge.</p>
 </div></section>
 
 <section id="faq" class="rule"><div class="w"><div class="prog">
@@ -532,7 +578,7 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
     <details><summary>Pourquoi venir en vrai, alors qu'il y a des vidéos partout ?</summary><p>Parce qu'une vidéo ne répond pas à ta question. Ici, tu as 15 minutes pour la poser, à chaque intervention, et une salle de commerçants avec qui en parler.</p></details>
     <details><summary>Qu'est-ce que je repars avec, concrètement ?</summary><p>5 frameworks, le livre ECOM PLAYBOOK 2027, les ECOM DEALS de nos partenaires et les contacts de la journée.</p></details>
     <details><summary>Je ne peux pas lâcher ma boutique un samedi.</summary><p>Tout tient sur un seul samedi. Une après-midi, pour une année de méthode.</p></details>
-    <details><summary>Combien ça coûte ?</summary><p>97 € en early bird, 147 € en tarif standard, puis 197 € à partir du 23 janvier. La place premium, devant, est à 229 €. Le billet VIP est à 697 € (60 places), cocktail dînatoire compris. Transport et hébergement à ta charge.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>97 € en early bird, puis 147 € en tarif standard. Le billet VIP est à 597 € (60 places), cocktail dînatoire compris. Transport et hébergement à ta charge.</p></details>
     <details><summary>Où et quand ?</summary><p>Le samedi 6 février 2027. Les horaires définitifs et l'adresse exacte te sont envoyés par e-mail.</p></details>
     <details><summary>Est-ce que je peux être remboursé ?</summary><p>Les conditions de remboursement figurent dans les conditions de vente, affichées avant le paiement.</p></details>
     <details><summary>Comment marchent les tirages au sort ?</summary><p>Ils sont sans obligation d'achat. Le règlement complet est disponible en bas de page.</p></details>
@@ -545,13 +591,13 @@ h2.d { font-size: clamp(27px, 3.3vw, 48px); max-width: 24ch; }
   <div class="eb rv">Samedi 6 février 2027</div>
   <h2 class="d rv">Prêt à repartir avec <em>ton plan 2027 ?</em></h2>
   <p class="rv" style="margin:0 auto 26px;color:var(--fg);font-size:18px">Un samedi. 5 frameworks. Une salle de commerçants qui avancent.</p>
-  <div class="cta rv" style="margin-top:0"><a class="btn xl" href="#module-billets">Réserve ma place <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
+  <div class="cta rv" style="margin-top:0"><a class="btn xl" href="#billets">Réserve ma place <span>↗</span></a><div class="heart">50 % des bénéfices reversés à une association</div></div>
   <div class="tagl">MASTER, l'élite de l'e-com FR</div>
   <div class="giant" aria-hidden="true">2027</div>
 </div></section>
 
 <footer><div class="w"><span>Ecom Awards 2027, un événement MASTER</span><span>Règlement · Conditions de vente · Confidentialité</span></div></footer>
-<div class="mcta on" id="mcta"><div><b>6 février · 97 €</b><span class="ebl"></span></div><a class="btn" href="#module-billets">Réserver <span>↗</span></a></div>
+<div class="mcta on" id="mcta"><div><b>6 février · 97 €</b><span class="ebl"></span></div><a class="btn" href="#billets">Réserver <span>↗</span></a></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -571,7 +617,7 @@ const frame = () => { queued = false; const vh = innerHeight;
   let r = tl.getBoundingClientRect(); tli.style.height = clamp((vh * .6 - r.top) / r.height) * 100 + "%";
   if (reduce) return;
   bands.forEach(bd => { const q = bd.getBoundingClientRect(); if (q.bottom < 0 || q.top > vh) return; bd.firstElementChild.style.transform = `translateY(${(clamp((vh - q.top) / (vh + q.height)) - .5) * -14}%)`; });
-  const rq = reel.getBoundingClientRect(); if (rq.bottom > 0 && rq.top < vh) { const k = clamp((vh - rq.top) / (vh + rq.height)); rrows[0].style.transform = `translateX(${-k * 24}vw)`; rrows[1].style.transform = `translateX(${-24 + k * 24}vw)`; } };
+  const rq = reel.getBoundingClientRect(); if (rq.bottom > 0 && rq.top < vh) { const k = clamp((vh - rq.top) / (vh + rq.height)); rrows[0].style.transform = `translateX(${-k * 24}vw)`; if (rrows[1]) rrows[1].style.transform = `translateX(${-24 + k * 24}vw)`; } };
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
 addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); frame();
 
@@ -580,14 +626,18 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersectin
 $$(".rv").forEach(e => io.observe(e));
 $$(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
 
-// Billetterie : les boutons des cartes amènent au module Yurplan, sous les cartes
-$$("[data-tk]").forEach(b => b.addEventListener("click", () => $("#module-billets").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })));
+// Billetterie : chaque carte ouvre la boutique Billetweb sur son tarif, quantité 1 déjà choisie
+const BW = {"Early bird": 7456861, "Standard": 7456863, "VIP": 7456864};
+$$("[data-tk]").forEach(b => b.addEventListener("click", () => { const t = BW[b.dataset.tk]; window.open("https://www.billetweb.fr/shop.php?event=1523632&ticket=" + t + "&autoset_ticket=" + t + "&autoset_quantity=1", "_blank", "noopener"); }));
 
 // Avis : flèches et fenêtre « Lire la suite »
 { const wall = $("#wall"), by = d => wall.scrollBy({ left: d * Math.min(wall.clientWidth * .8, 830), behavior: reduce ? "auto" : "smooth" }); $("#wl").addEventListener("click", () => by(-1)); $("#wr").addEventListener("click", () => by(1));
+  const bar = $("#wbar"), th = bar.firstElementChild, sync = () => { const t = wall.scrollWidth || 1, w = Math.max(.12, wall.clientWidth / t), m = wall.scrollWidth - wall.clientWidth; th.style.width = w * 100 + "%"; th.style.left = (m > 0 ? wall.scrollLeft / m : 0) * (1 - w) * 100 + "%"; };
+  wall.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
+  bar.addEventListener("click", e => { const r = bar.getBoundingClientRect(); wall.scrollTo({ left: (e.clientX - r.left) / r.width * (wall.scrollWidth - wall.clientWidth), behavior: reduce ? "auto" : "smooth" }); });
   const dlg = $("#rvd"), box = $("#rvc"), mark = () => $$(".wall .rv2").forEach(c => { const x = c.querySelector(".tx"); c.querySelector(".more").hidden = x.scrollHeight <= x.clientHeight + 2; });
   mark(); addEventListener("resize", mark); if (document.fonts) document.fonts.ready.then(mark);
-  wall.addEventListener("click", e => { const m = e.target.closest(".more"); if (!m) return; box.innerHTML = ""; box.append(m.closest(".rv2").cloneNode(true)); dlg.showModal(); }); }
+  wall.addEventListener("click", e => { const g = e.target.closest(".shot img"); if (g) { box.innerHTML = ""; const z = document.createElement("div"); z.className = "zoom"; z.append(g.cloneNode()); box.append(z); dlg.showModal(); return; } const m = e.target.closest(".more"); if (!m) return; box.innerHTML = ""; box.append(m.closest(".rv2").cloneNode(true)); dlg.showModal(); }); }
 
 requestAnimationFrame(() => document.body.classList.add("go"));
 </script>
