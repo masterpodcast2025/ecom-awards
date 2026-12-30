@@ -379,6 +379,8 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
 /* Retours de Lucile, 29/12 : photos, lots, captures d'avis */
 .avs > img { flex: none; width: 46px; height: 46px; min-width: 46px; aspect-ratio: 1; object-position: 50% 50%; }
 @media (min-width: 821px) { .sp { grid-template-columns: repeat(3, 1fr); gap: 18px; } .who { aspect-ratio: 2 / 3; border-radius: 12px; } .who b { font-size: clamp(26px, 2.6vw, 38px); } .who span { font-size: 16px; } .who div { padding: 90px 26px 24px; } .who.soon div { padding: 0; } }
+@media (min-width: 821px) { .sp { grid-template-columns: repeat(6, 1fr); } .sp .who { grid-column: span 2; } .sp .who:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; } }
+@media (max-width: 820px) { .sp .who:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 7px); margin: 0 auto; } }
 .lots { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; margin-top: clamp(30px, 4vw, 50px); }
 .lot { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(30px, 3.6vw, 52px) 24px 0; border-radius: 28px; overflow: hidden; background: radial-gradient(90% 60% at 50% 108%, #2a2a2d 0%, #0c0c0d 62%, #000 100%); border: 1px solid rgba(255,255,255,.07); min-height: 320px; }
 .lot.big { grid-row: span 2; }
@@ -519,7 +521,6 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
     <div class="who rv" style="--dl:.1s"><img src="img/who-alex.jpg" alt="Alex Shane" loading="lazy"><div><b>Alex Shane</b></div></div>
     <div class="who rv" style="--dl:.15s"><img src="img/who-thomas.jpg" alt="Thomas Benson" loading="lazy"><div><b>Thomas Benson</b></div></div>
     <div class="who rv" style="--dl:.2s"><img src="img/who-hugo.jpg" alt="Hugo Huille" loading="lazy"><div><b>Hugo Huille</b></div></div>
-    <div class="who soon rv" style="--dl:.25s"><div><b>Kelly</b><span class="tg">Marque et sujet à venir</span></div></div>
   </div>
 </div></section>
 
