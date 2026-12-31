@@ -360,7 +360,13 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
 .asso figure { margin: 0; position: relative; overflow: hidden; }
 .asso figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .asso figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 99px; background: rgba(8,6,4,.78); color: var(--fg); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
-.asso .ah { min-height: 100%; }
+.asso .al { display: flex; flex-direction: column; min-width: 0; }
+.asso .av { aspect-ratio: 16 / 9; background: #000; border-bottom: 1px solid var(--line); }
+.asso .av video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+.asso .al .ah { flex: 1 1 auto; min-height: 240px; }
+.asso .ahd { display: flex; align-items: center; gap: 16px; }
+.asso .ahd h3 { margin-top: 8px; }
+.asso .alg { flex: 0 0 auto; width: clamp(64px, 7vw, 92px); height: auto; border-radius: 14px; background: #fff; padding: 6px; box-sizing: border-box; }
 .asso .ah img { position: absolute; inset: 0; }
 .asso .at { padding: clamp(24px, 3.4vw, 46px); }
 .asso h3 { font-family: var(--fd); font-weight: 600; font-size: clamp(27px, 3.1vw, 42px); letter-spacing: -.03em; line-height: 1.04; margin: 12px 0 0; max-width: 16ch; }
@@ -599,10 +605,14 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
   <div class="big">50 %</div><p>des bénéfices de l'événement seront reversés à une association afin de contribuer à donner un accès durable à l'eau potable.</p>
   <p>Ensemble, montrons que l'entrepreneuriat peut changer bien plus que nos propres vies.</p></div>
   <div class="asso rv">
-    <figure class="ah"><img src="img/asso-niger.jpg" alt="Un village réuni autour d'un puits NABA, au Niger" style="object-position:22% 50%"><figcaption>Niger · puits n° 417 · 2024</figcaption></figure>
+    <div class="al">
+      <!-- VIDÉO DE NABA : fichier envoyé par Lucile le 01/01, non modifié -->
+      <div class="av"><video controls playsinline preload="none" poster="img/asso-naba-video.jpg" aria-label="Vidéo de présentation de l'association NABA"><source src="img/asso-naba.mp4" type="video/mp4"></video></div>
+      <figure class="ah"><img src="img/asso-niger.jpg" alt="Un village réuni autour d'un puits NABA, au Niger" style="object-position:22% 50%"><figcaption>Niger · puits n° 417 · 2024</figcaption></figure>
+    </div>
     <div class="at">
-      <div class="eb">L'association que tu soutiens</div>
-      <h3>NABA fore des puits d'eau potable.</h3>
+      <div class="ahd"><img class="alg" src="img/asso-naba-logo.jpg" alt="Logo de NABA, Actions orphelins et démunis" width="360" height="349" loading="lazy"><div><div class="eb">L'association que tu soutiens</div>
+      <h3>NABA fore des puits d'eau potable.</h3></div></div>
       <p>NABA est une association loi 1901 à but non lucratif, basée à Poissy, dans les Yvelines. Elle parraine des orphelins, construit des puits et distribue de l'aide alimentaire.</p>
       <p>Elle s'engage à ce que l'intégralité des dons finance les projets sur le terrain : ses frais de fonctionnement sont payés à part, par ses membres. Pour chaque puits terminé, elle envoie les photos du puits avec sa plaque.</p>
       <ul class="ast"><li><b>515</b><span>puits forés au Bangladesh</span></li><li><b>250</b><span>puits forés au Népal</span></li><li><b>21</b><span>puits forés au Niger</span></li></ul>
@@ -610,7 +620,7 @@ h2.d em, .d em { font-style: italic; font-weight: 400; color: inherit; }
         <figure><img src="img/asso-nepal.jpg" alt="Deux enfants se lavent les mains à la pompe d'un puits NABA, au Népal"><figcaption>Népal · puits n° 5051 · 2023</figcaption></figure>
         <figure><img src="img/asso-bangladesh.jpg" alt="Deux enfants à la pompe d'un puits NABA, au Bangladesh"><figcaption>Bangladesh · région de Rajshahi · 2024</figcaption></figure>
       </div>
-      <p class="cap">Photos et chiffres : NABA, <a href="https://naba-asso.org/puits" target="_blank" rel="noopener">naba-asso.org</a></p>
+      <p class="cap">Vidéo, photos et chiffres : NABA, <a href="https://naba-asso.org/puits" target="_blank" rel="noopener">naba-asso.org</a></p>
     </div>
   </div>
 </div></section>
